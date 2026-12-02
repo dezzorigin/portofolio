@@ -9,9 +9,10 @@ window.PORTFOLIO_DATA = {
     "email": "nblauliadka@gmail.com",
     "github": "https://github.com/dezzorigin",
     "linkedin": "https://www.linkedin.com/in/nabilauliadika/",
+    "cvUrl": "assets/CV-Nabil-Aulia-Dika.pdf",
     "university": {
       "name": "Universitas Syiah Kuala",
-      "major": "Computer Science",
+      "major": "Informatics (2025 – 2029)",
       "city": "Banda Aceh"
     },
     "org": {
@@ -35,8 +36,8 @@ window.PORTFOLIO_DATA = {
         "value": "Regesit · SiBERSIH · MyAgents"
       },
       {
-        "label": "Focus",
-        "value": "Cybersecurity & Applied AI"
+        "label": "Honors",
+        "value": "2nd Place · Nat. Business Plan"
       },
       {
         "label": "Credentials",
@@ -292,8 +293,8 @@ window.PORTFOLIO_DATA = {
       "role": "Software Engineer",
       "org": "Alignerr",
       "period": "Jun 2026 — Present",
-      "location": "Remote",
-      "summary": "Remote software engineering at Alignerr (San Francisco, California, United States).",
+      "location": "San Francisco, CA · Remote",
+      "summary": "Build a GitHub project end-to-end using an AI coding assistant, evaluated on engineering judgment.",
       "monogram": "AL"
     },
     {
@@ -301,7 +302,8 @@ window.PORTFOLIO_DATA = {
       "role": "Co-Founder and CEO",
       "org": "Regesit",
       "period": "Jun 2026 — Present",
-      "summary": "Event registration platform with automated QR check-in and attendee management.",
+      "location": "Banda Aceh",
+      "summary": "Co-founded an event registration platform with QR check-in for Indonesian events; led the product to a 3-second check-in per attendee.",
       "url": "https://regesit.com",
       "logo": "assets/logos/regesit.png",
       "monogram": "RG"
@@ -311,8 +313,8 @@ window.PORTFOLIO_DATA = {
       "role": "Founder and CEO",
       "org": "SiBERSIH",
       "period": "Aug 2026 — Present",
-      "location": "Banda Aceh",
-      "summary": "On-demand home and commercial cleaning service operating in Banda Aceh.",
+      "location": "Banda Aceh & Aceh Besar",
+      "summary": "Founded an on-demand cleaning service serving Banda Aceh and Aceh Besar.",
       "url": "https://sibersih.net",
       "logo": "assets/logos/sibersih.png",
       "monogram": "SB"
@@ -322,7 +324,7 @@ window.PORTFOLIO_DATA = {
       "role": "Chief Marketing Officer",
       "org": "MyAgents",
       "period": "Nov 2026 — Present",
-      "summary": "Autonomous AI agent that tailors, writes, and sends job applications.",
+      "summary": "Lead marketing for an AI agent that writes and sends job applications.",
       "url": "https://myagents.ai.id",
       "logo": "assets/logos/myagents.png",
       "monogram": "MA"
@@ -333,24 +335,25 @@ window.PORTFOLIO_DATA = {
       "org": "BEM FMIPA USK",
       "period": "Apr 2026 — Present",
       "location": "Banda Aceh",
-      "summary": "Student executive board, Faculty of Mathematics and Natural Sciences, Universitas Syiah Kuala.",
+      "summary": "Build partnerships between FMIPA USK students, alumni, and external institutions.",
       "monogram": "BM"
     },
     {
       "id": "infest",
       "role": "Hackathon Committee",
-      "org": "INFEST",
+      "org": "HMIF USK · INFEST",
       "period": "May 2026 — Nov 2026",
-      "summary": "Organizing committee for the informatics festival and hackathon.",
+      "location": "Banda Aceh",
+      "summary": "Handled technical execution and infrastructure for the INFEST Hackathon.",
       "monogram": "IN"
     },
     {
       "id": "outlier-ai",
-      "role": "Quality Evaluator",
+      "role": "AI Quality Evaluator",
       "org": "Outlier AI",
       "period": "Jun 2026 — Aug 2026",
-      "location": "Remote",
-      "summary": "Evaluated AI model outputs for quality, reasoning accuracy, and correctness.",
+      "location": "San Francisco, CA · Remote",
+      "summary": "Evaluated AI-generated Indonesian content for accuracy and cultural relevance.",
       "monogram": "OA"
     }
   ],

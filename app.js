@@ -40,7 +40,8 @@
     const ribbonText = document.querySelector("#statusRibbon .status-ribbon-text");
     if (ribbonText) ribbonText.textContent = p.statusRibbon;
     document.getElementById("heroBio").textContent = p.bio;
-    document.getElementById("heroLinkedinBtn").href = p.linkedin;
+    const cvBtn = document.getElementById("heroCvBtn");
+    if (cvBtn && p.cvUrl) cvBtn.href = p.cvUrl;
     document.getElementById("identityLocation").textContent = p.location;
     document.getElementById("identityName").textContent = p.name.toUpperCase();
     document.getElementById("identityRole").textContent = p.roleTagline;
