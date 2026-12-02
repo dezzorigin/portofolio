@@ -114,21 +114,26 @@
           </div>
 
           <div class="hero-visual">
-            <div class="identity-card" id="identityCard">
-              <div class="identity-card-top">
-                <div class="identity-monogram" aria-hidden="true">ND</div>
-                <div class="identity-live-pill">
+            <div class="hero-portrait-stage" id="identityCard">
+              <div class="hero-portrait-glow" aria-hidden="true"></div>
+              <img
+                src="assets/portrait-hero.png"
+                alt="Nabil Aulia Dika — Software Engineer and Founder"
+                class="hero-portrait-img"
+                width="604"
+                height="865"
+                decoding="async"
+                fetchpriority="high"
+              />
+              <div class="portrait-caption">
+                <div class="portrait-caption-top">
                   <span class="live-dot" aria-hidden="true"></span>
-                  <span id="identityLocation">Banda Aceh, Indonesia</span>
+                  <span id="identityLocation" class="portrait-location">Banda Aceh, Indonesia</span>
                 </div>
-              </div>
-              <div class="identity-card-main">
-                <p id="identityName" class="identity-name">NABIL AULIA DIKA</p>
-                <p id="identityRole" class="identity-role">Software Engineer &amp; Founder</p>
-              </div>
-              <div class="identity-roles" id="identityRoles" aria-label="Active organizations"></div>
-              <div class="identity-card-footer">
-                <span id="identityFocus">93 CERTS · 59+ REPOS · USK</span>
+                <p id="identityName" class="portrait-name">NABIL AULIA DIKA</p>
+                <p id="identityRole" class="portrait-role">Software Engineer &amp; Founder</p>
+                <div class="identity-roles portrait-roles" id="identityRoles" aria-label="Active organizations"></div>
+                <span id="identityFocus" class="portrait-focus">93 CERTS · 59+ REPOS · USK</span>
               </div>
             </div>
           </div>
@@ -332,6 +337,17 @@
       </div>
 
       <div class="container contact-body">
+        <div class="contact-avatar-wrap">
+          <img
+            src="assets/portrait-avatar.png"
+            alt="Nabil Aulia Dika"
+            class="contact-avatar-img"
+            width="472"
+            height="617"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <p class="section-eyebrow section-eyebrow--dark contact-eyebrow">05 — CONTACT</p>
         <a
           class="contact-monumental"
