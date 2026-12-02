@@ -1,156 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nabil Aulia Dika — Software Engineer &amp; Founder</title>
-<meta name="description" content="Nabil Aulia Dika — Software Engineer at Alignerr, Founder of Regesit & SiBERSIH. Cybersecurity and applied AI." />
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nabil Aulia Dika — Software Engineer &amp; Founder</title>
+  <meta
+    name="description"
+    content="Nabil Aulia Dika — Software Engineer at Alignerr, Founder of Regesit &amp; SiBERSIH, CMO at MyAgents. Cybersecurity and applied AI."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-<header class="nav">
-  <a class="nav-name" href="#">nabil aulia dika</a>
-  <nav>
-    <a href="#about">about</a>
-    <a href="#experience">experience</a>
-    <a href="#projects">projects</a>
-    <a href="#skills">skills</a>
-    <a href="#contact">contact</a>
+  <nav class="floating-nav-desktop shadow-balance-third" aria-label="Primary navigation">
+    <a class="nav-link is-active" href="#EssenceSection" data-section="EssenceSection">Essence</a>
+    <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">Project</a>
+    <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">Experience</a>
+    <a class="nav-link" href="#ContactSection" data-section="ContactSection">Contact</a>
   </nav>
-</header>
 
-<main>
-  <section class="hero">
-    <p class="hero-kicker">hi, i'm nabil</p>
-    <h1>Software Engineer<br />&amp; Founder</h1>
-    <p class="hero-sub">Software Engineer @ Alignerr &nbsp;·&nbsp; Founder @ Regesit &amp; SiBERSIH &nbsp;·&nbsp; CS @ USK &nbsp;·&nbsp; Cybersecurity &amp; Applied AI</p>
-    <div class="hero-cta">
-      <a class="btn primary" href="https://www.linkedin.com/in/nabilauliadika/">LinkedIn</a>
-      <a class="btn" href="https://github.com/dezzorigin">GitHub</a>
-      <a class="btn" href="mailto:nblauliadka@gmail.com">Email</a>
+  <div class="floating-nav-mobile" id="mobileNav">
+    <button
+      type="button"
+      class="mobile-nav-trigger"
+      id="mobileNavToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileNavDrawer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" role="navigation" aria-label="Mobile navigation">
+      <a class="nav-link is-active" href="#EssenceSection" data-section="EssenceSection">Essence</a>
+      <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">Project</a>
+      <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">Experience</a>
+      <a class="nav-link" href="#ContactSection" data-section="ContactSection">Contact</a>
+      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
     </div>
-  </section>
+  </div>
 
-  <section id="about">
-    <h2>about</h2>
-    <p>I'm a software engineer and founder. I built Regesit, an event registration platform with QR check-in, and SiBERSIH, an on-demand cleaning service in Banda Aceh. I work as a Software Engineer at Alignerr and lead marketing at MyAgents, an AI agent that writes and sends job applications. My focus is cybersecurity and applied AI.</p>
-  </section>
-
-  <section id="experience">
-    <h2>experience</h2>
-    <ol class="timeline">
-      <li>
-        <div class="tl-head"><strong>Software Engineer</strong><span>Alignerr · Jun 2026 — Present · Remote</span></div>
-        <p>Remote software engineering at Alignerr (San Francisco, California, United States).</p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>Co-Founder and CEO</strong><span>Regesit · Jun 2026 — Present</span></div>
-        <p>Event registration platform with QR check-in. <a href="https://regesit.com">regesit.com</a></p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>Founder and CEO</strong><span>SiBERSIH · Aug 2026 — Present</span></div>
-        <p>On-demand cleaning service in Banda Aceh. <a href="https://sibersih.net">sibersih.net</a></p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>Chief Marketing Officer</strong><span>MyAgents · Nov 2026 — Present</span></div>
-        <p>AI agent that writes and sends job applications. <a href="https://myagents.ai.id">myagents.ai.id</a></p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>External Relations Staff</strong><span>BEM FMIPA USK · Apr 2026 — Present</span></div>
-        <p>Student executive board, Faculty of Mathematics and Natural Sciences, Universitas Syiah Kuala.</p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>Hackathon Committee</strong><span>INFEST · May 2026 — Nov 2026</span></div>
-        <p>Organizing committee for the informatics festival and hackathon.</p>
-      </li>
-      <li>
-        <div class="tl-head"><strong>Quality Evaluator</strong><span>Outlier AI · Jun 2026 — Aug 2026</span></div>
-        <p>Evaluated AI model outputs for quality and correctness.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section id="projects">
-    <h2>projects</h2>
-    <div class="projects-grid">
-      <article class="project">
-        <a href="https://github.com/dezzorigin/rapihword"><img src="https://raw.githubusercontent.com/dezzorigin/rapihword/main/docs/screenshots/landing-desktop.png" alt="rapihword landing page" /></a>
-        <h3><a href="https://github.com/dezzorigin/rapihword">rapihword</a></h3>
-        <p>Rapikan format makalah &amp; skripsi DOCX otomatis, langsung di browser.</p>
-      </article>
-      <article class="project">
-        <a href="https://github.com/dezzorigin/lokakos"><img src="https://raw.githubusercontent.com/dezzorigin/lokakos/main/docs/screenshots/02-peta-desktop.png" alt="lokakos map of Banda Aceh" /></a>
-        <h3><a href="https://github.com/dezzorigin/lokakos">lokakos</a></h3>
-        <p>Cari kos di Banda Aceh &amp; Aceh Besar lewat peta, 208 kos nyata.</p>
-      </article>
-      <article class="project mini">
-        <a href="https://regesit.com"><img src="assets/logos/regesit.png" alt="Regesit logo" /></a>
-        <h3><a href="https://regesit.com">Regesit</a></h3>
-        <p>Event registration platform with QR check-in.</p>
-      </article>
-      <article class="project mini">
-        <a href="https://sibersih.net"><img src="assets/logos/sibersih.png" alt="SiBERSIH logo" /></a>
-        <h3><a href="https://sibersih.net">SiBERSIH</a></h3>
-        <p>On-demand cleaning service in Banda Aceh.</p>
-      </article>
-      <article class="project mini">
-        <a href="https://myagents.ai.id"><img src="assets/logos/myagents.png" alt="MyAgents logo" /></a>
-        <h3><a href="https://myagents.ai.id">MyAgents</a></h3>
-        <p>AI agent that writes and sends job applications.</p>
-      </article>
-      <article class="project mini">
-        <a href="https://talbiya.id"><img src="assets/logos/talbiya.png" alt="Talbiya logo" /></a>
-        <h3><a href="https://talbiya.id">Talbiya</a></h3>
-        <p>Umrah guide app for travel agencies.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>skills</h2>
-    <div class="skills-groups">
-      <div>
-        <h3>development</h3>
-        <p>Rust · Python · TypeScript · JavaScript · React.js · Next.js · Flutter · Java · Go · SQL · Node.js · REST APIs</p>
+  <main>
+    <section id="EssenceSection" class="essence-section">
+      <div class="hero-banner">
+        <div class="container hero-banner-inner">
+          <h1 id="heroGreeting" class="hero-greeting">HOLA, I'M NABIL 👋🏼</h1>
+        </div>
       </div>
-      <div>
-        <h3>ai</h3>
-        <p>AI Agents · Agentic AI · Multi-Agent Systems · Large Language Models (LLM) · Prompt Engineering · Generative AI · Machine Learning · Chatbot Development · Workflow Automation</p>
-      </div>
-      <div>
-        <h3>data</h3>
-        <p>Data Analytics · Neo4j · MongoDB · Supabase</p>
-      </div>
-      <div>
-        <h3>infra / devops</h3>
-        <p>Cloudflare · Docker · Linux · Kubernetes · DevOps</p>
-      </div>
-      <div>
-        <h3>security</h3>
-        <p>Cybersecurity · OSINT · Threat Hunting · Vulnerability Management · Digital Forensics · Penetration Testing</p>
-      </div>
-      <div>
-        <h3>product / business</h3>
-        <p>Product Management · Quality Assurance · Digital Marketing</p>
-      </div>
-    </div>
-  </section>
 
-  <section id="contact">
-    <h2>get in touch</h2>
-    <p>For work, collaborations, or just to say hi.</p>
-    <div class="hero-cta">
-      <a class="btn primary" href="https://www.linkedin.com/in/nabilauliadika/">LinkedIn</a>
-      <a class="btn" href="https://github.com/dezzorigin">GitHub</a>
-      <a class="btn" href="mailto:nblauliadka@gmail.com">nblauliadka@gmail.com</a>
-    </div>
-  </section>
-</main>
+      <div class="hero-body">
+        <div class="status-ribbon" id="statusRibbon" aria-label="Availability status">
+          <span>OPEN TO WORK</span>
+        </div>
 
-<footer>
-  <p>© 2026 Nabil Aulia Dika — Banda Aceh, Indonesia</p>
-</footer>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">WHO AM I?</p>
+            <p id="heroBio" class="hero-bio"></p>
+            <div class="hero-actions">
+              <a
+                id="heroLinkedinBtn"
+                class="btn-pill btn-pill-primary shadow-balance-secondary"
+                href="https://www.linkedin.com/in/nabilauliadika/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.95V17.34H8.34M7.15 9.19A1.39 1.39 0 0 0 8.54 7.8A1.39 1.39 0 0 0 7.15 6.41A1.39 1.39 0 0 0 5.76 7.8A1.39 1.39 0 0 0 7.15 9.19M18.05 17.34V13.4C18.05 11.29 16.92 10.31 15.42 10.31C14.21 10.31 13.67 10.97 13.37 11.44V10.17H10.99C11.02 10.84 10.99 17.34 10.99 17.34H13.37V13.33C13.37 13.11 13.39 12.9 13.45 12.75C13.62 12.32 14.01 11.88 14.66 11.88C15.51 11.88 15.85 12.53 15.85 13.48V17.34H18.05Z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="btn-pill btn-pill-ghost" href="#ContactSection">
+                <span>Find Me</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
 
+          <div class="hero-visual">
+            <div class="identity-card" id="identityCard">
+              <div class="identity-card-top">
+                <div class="identity-monogram" aria-hidden="true">ND</div>
+                <div class="identity-live-pill">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span id="identityLocation">Banda Aceh, Indonesia</span>
+                </div>
+              </div>
+              <div class="identity-card-main">
+                <p id="identityName" class="identity-name">NABIL AULIA DIKA</p>
+                <p id="identityRole" class="identity-role">Software Engineer &amp; Founder</p>
+              </div>
+              <div class="identity-roles" id="identityRoles" aria-label="Active organizations"></div>
+              <div class="identity-card-footer">
+                <span id="identityFocus">Cybersecurity · Applied AI · USK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-marquee-shell">
+        <button
+          type="button"
+          class="marquee-toggle shadow-balance-secondary"
+          id="marqueeToggle"
+          aria-pressed="false"
+          aria-label="Pause hero marquee"
+        >
+          <span class="marquee-toggle-icon" id="marqueeToggleIcon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4.5" height="16" rx="1"></rect>
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect>
+            </svg>
+          </span>
+          <span id="marqueeToggleText">Pause</span>
+        </button>
+
+        <div class="hero-marquee" id="heroMarquee">
+          <div class="hero-marquee-track" id="heroMarqueeTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ProjectsSection" class="projects-section">
+      <div class="section-marquee section-marquee-yellow" aria-hidden="true">
+        <div class="section-marquee-track" data-marquee-word="PROJECT"></div>
+      </div>
+
+      <div class="container section-inner">
+        <div class="category-tabs" id="projectTabs" role="tablist" aria-label="Project categories"></div>
+        <div class="projects-grid" id="projectsGrid" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="ExperienceSection" class="experience-section">
+      <div class="section-marquee section-marquee-dark" aria-hidden="true">
+        <div class="section-marquee-track" data-marquee-word="EXPERIENCE"></div>
+      </div>
+
+      <div class="container section-inner">
+        <div class="category-tabs category-tabs-two" id="experienceTabs" role="tablist" aria-label="Experience and skills">
+          <button
+            type="button"
+            class="category-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-exp-tab="work"
+            id="expTabWork"
+          >
+            <span class="category-tab-title" id="expTabWorkTitle">Work &amp; Leadership (7)</span>
+            <span class="category-tab-desc">Engineering roles, founded ventures, and campus leadership.</span>
+          </button>
+          <button
+            type="button"
+            class="category-tab"
+            role="tab"
+            aria-selected="false"
+            data-exp-tab="skills"
+            id="expTabSkills"
+          >
+            <span class="category-tab-title" id="expTabSkillsTitle">Skills &amp; Stack (39)</span>
+            <span class="category-tab-desc">Languages, agentic AI, data, infrastructure, security, and product.</span>
+          </button>
+        </div>
+
+        <div id="experienceWorkPanel" class="experience-grid" role="tabpanel" aria-labelledby="expTabWork"></div>
+        <div id="experienceSkillsPanel" class="skills-grid is-hidden" role="tabpanel" aria-labelledby="expTabSkills"></div>
+      </div>
+    </section>
+
+    <section id="ContactSection" class="contact-section">
+      <div class="section-marquee section-marquee-teal" aria-hidden="true">
+        <div class="section-marquee-track" data-marquee-word="CONTACT"></div>
+      </div>
+
+      <div class="container contact-body">
+        <h2 class="contact-heading">Hit Me Up</h2>
+        <p class="contact-sub">For software engineering roles, startup collaborations, or just to say hi.</p>
+        <div class="contact-circles" id="contactCircles"></div>
+        <button type="button" class="copy-email-pill" id="copyEmailBtn" data-email="nblauliadka@gmail.com">
+          <span id="copyEmailLabel">Copy nblauliadka@gmail.com</span>
+        </button>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container site-footer-inner">
+          <p>© 2026 Nabil Aulia Dika. All rights reserved.</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
