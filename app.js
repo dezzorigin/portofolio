@@ -30,10 +30,15 @@
       .replace(/'/g, "&#39;");
   }
 
+  function padTwo(num) {
+    return String(num).padStart(2, "0");
+  }
+
   function renderProfile() {
     const p = data.profile;
     document.getElementById("heroGreeting").textContent = p.greeting;
-    document.getElementById("statusRibbon").querySelector("span").textContent = p.statusRibbon;
+    const ribbonText = document.querySelector("#statusRibbon .status-ribbon-text");
+    if (ribbonText) ribbonText.textContent = p.statusRibbon;
     document.getElementById("heroBio").textContent = p.bio;
     document.getElementById("heroLinkedinBtn").href = p.linkedin;
     document.getElementById("identityLocation").textContent = p.location;
@@ -45,11 +50,27 @@
     rolesEl.innerHTML = p.identityRoles
       .map((role) => `<span class="identity-role-pill">${escapeHtml(role)}</span>`)
       .join("");
+
+    const factsEl = document.getElementById("editorialFacts");
+    if (factsEl && Array.isArray(p.editorialFacts)) {
+      factsEl.innerHTML = p.editorialFacts
+        .map(
+          (fact) => `
+            <div class="editorial-fact">
+              <dt>${escapeHtml(fact.label)}</dt>
+              <dd>${escapeHtml(fact.value)}</dd>
+            </div>
+          `
+        )
+        .join("");
+    }
   }
 
   function buildHeroMarqueeGroup(isClone) {
     const p = data.profile;
-    const previewProjects = data.projects.filter((item) => !item.images[0].isLogo).slice(0, 2);
+    const previewProjects = data.projects
+      .filter((item) => item.images && item.images.length > 0 && !item.images[0].isLogo)
+      .slice(0, 2);
     const circleId = isClone ? "ctaCirclePathClone" : "ctaCirclePathMain";
 
     const thumbsHtml = previewProjects
@@ -84,14 +105,14 @@
         <a class="mq-projects-card" href="#ProjectsSection"${isClone ? ' tabindex="-1"' : ""}>
           <div class="mq-thumbs">${thumbsHtml}</div>
           <div class="mq-projects-meta">
-            <span class="mq-projects-title">Projects</span>
-            <span class="mq-projects-link">Learn More</span>
+            <span class="mq-projects-title">Projects (${data.projects.length})</span>
+            <span class="mq-projects-link">Explore Work</span>
           </div>
           <span class="mq-arrow-circle">${ICONS.arrowUpRight}</span>
         </a>
 
         <a class="mq-exp-block" href="#ExperienceSection"${isClone ? ' tabindex="-1"' : ""}>
-          <span class="mq-exp-label">Work Experiences</span>
+          <span class="mq-exp-label">Work &amp; Ventures</span>
           <div class="mq-exp-avatars">${expAvatarsHtml}</div>
         </a>
 
@@ -181,19 +202,33 @@
 
     grid.innerHTML = filtered
       .map((proj) => {
-        const img = proj.images[0];
+        const img = proj.images && proj.images.length > 0 ? proj.images[0] : null;
         const statusClass = proj.status === "LIVE" ? "status-pill--live" : "status-pill--opensource";
-        const mediaHtml = img.isLogo
-          ? `<div class="project-media project-media--logo">
-               <div class="project-logo-pedestal">
-                 <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
-               </div>
-               ${proj.badge ? `<span class="project-badge">${escapeHtml(proj.badge)}</span>` : ""}
-             </div>`
-          : `<div class="project-media project-media--screenshot">
-               <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
-               ${proj.badge ? `<span class="project-badge">${escapeHtml(proj.badge)}</span>` : ""}
-             </div>`;
+        const badgeHtml = proj.badge ? `<span class="project-badge">${escapeHtml(proj.badge)}</span>` : "";
+
+        let mediaHtml = "";
+        if (img && img.isLogo) {
+          mediaHtml = `
+            <div class="project-media project-media--logo">
+              <div class="project-logo-pedestal">
+                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
+              </div>
+              ${badgeHtml}
+            </div>`;
+        } else if (img) {
+          mediaHtml = `
+            <div class="project-media project-media--screenshot">
+              <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
+              ${badgeHtml}
+            </div>`;
+        } else {
+          const monogram = proj.monogram || proj.title.slice(0, 2).toUpperCase();
+          mediaHtml = `
+            <div class="project-media project-media--monogram">
+              <span class="project-monogram-glyph" aria-hidden="true">${escapeHtml(monogram)}</span>
+              ${badgeHtml}
+            </div>`;
+        }
 
         const stackHtml = proj.stack
           .map((tech) => `<span class="tech-pill">${escapeHtml(tech)}</span>`)
@@ -216,7 +251,7 @@
             ${mediaHtml}
             <div class="project-body">
               <div class="project-head">
-                <h4 class="project-title">${escapeHtml(proj.title)}</h4>
+                <h3 class="project-title">${escapeHtml(proj.title)}</h3>
                 <span class="status-pill ${statusClass}">${escapeHtml(proj.status)}</span>
               </div>
               <p class="project-desc">${escapeHtml(proj.description)}</p>
@@ -236,29 +271,24 @@
 
     const workPanel = document.getElementById("experienceWorkPanel");
     workPanel.innerHTML = data.experiences
-      .map((exp) => {
-        const avatarContent = exp.logo
-          ? `<img src="${escapeHtml(exp.logo)}" alt="${escapeHtml(exp.org)} logo" loading="lazy" />`
-          : escapeHtml(exp.monogram);
+      .map((exp, idx) => {
         const periodLine = exp.location ? `${exp.period} · ${exp.location}` : exp.period;
-        const linkHtml = exp.url
-          ? `<a class="exp-link" href="${escapeHtml(exp.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(exp.url.replace(/^https?:\/\//, ""))}</span>${ICONS.arrowUpRight}</a>`
-          : "";
+        const actionHtml = exp.url
+          ? `<a class="exp-arrow-btn" href="${escapeHtml(exp.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${escapeHtml(exp.org)}" title="Visit ${escapeHtml(exp.org)}">↗</a>`
+          : `<span class="exp-arrow-btn exp-arrow-btn--static" aria-hidden="true">↗</span>`;
 
         return `
-          <article class="exp-card">
-            <div class="exp-card-head">
-              <div class="exp-avatar">${avatarContent}</div>
-              <div class="exp-meta">
-                <h4 class="exp-role">${escapeHtml(exp.role)}</h4>
-                <div class="exp-org-row">
-                  <span class="exp-org-pill">${escapeHtml(exp.org)}</span>
-                  <span class="exp-period">${escapeHtml(periodLine)}</span>
-                </div>
+          <article class="exp-row">
+            <span class="exp-row-num">${padTwo(idx + 1)}</span>
+            <div class="exp-row-main">
+              <h3 class="exp-role">${escapeHtml(exp.role)}</h3>
+              <div class="exp-org-meta">
+                <span class="exp-org-pill">${escapeHtml(exp.org)}</span>
+                <span class="exp-period">${escapeHtml(periodLine)}</span>
               </div>
             </div>
             <p class="exp-summary">${escapeHtml(exp.summary)}</p>
-            ${linkHtml}
+            <div class="exp-row-action">${actionHtml}</div>
           </article>
         `;
       })
@@ -270,7 +300,7 @@
         (group) => `
           <article class="skill-card">
             <div class="skill-card-head">
-              <h4 class="skill-card-title">${escapeHtml(group.title)}</h4>
+              <h3 class="skill-card-title">${escapeHtml(group.title)}</h3>
               <span class="skill-count">${group.skills.length}</span>
             </div>
             <div class="tech-pills">
@@ -294,6 +324,194 @@
         skillsPanel.classList.toggle("is-hidden", target !== "skills");
       });
     });
+  }
+
+  function renderCertifications() {
+    const certs = Array.isArray(data.certifications) ? data.certifications : [];
+    const categories = Array.isArray(data.certificationCategories) ? data.certificationCategories : [];
+    const categoryLabelById = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+
+    const DEFAULT_LIMIT = 12;
+    let activeCategory = "all";
+    let activeIssuer = "";
+    let searchQuery = "";
+    let expanded = false;
+
+    const eyebrow = document.getElementById("certsEyebrow");
+    const searchInput = document.getElementById("certsSearchInput");
+    const searchClear = document.getElementById("certsSearchClear");
+    const tabsEl = document.getElementById("certsTabs");
+    const issuersEl = document.getElementById("certsIssuers");
+    const resultCountEl = document.getElementById("certsResultCount");
+    const resetBtn = document.getElementById("certsResetFilters");
+    const gridEl = document.getElementById("certsGrid");
+    const moreWrap = document.getElementById("certsMoreWrap");
+    const moreBtn = document.getElementById("certsMoreBtn");
+
+    if (eyebrow) {
+      eyebrow.textContent = `04 — VERIFIED CREDENTIALS (${certs.length})`;
+    }
+
+    // Count top issuers once
+    const issuerCounts = new Map();
+    certs.forEach((c) => {
+      issuerCounts.set(c.issuer, (issuerCounts.get(c.issuer) || 0) + 1);
+    });
+    const topIssuers = Array.from(issuerCounts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 11);
+
+    function getCategoryCount(catId) {
+      if (catId === "all") return certs.length;
+      return certs.filter((c) => c.category === catId).length;
+    }
+
+    function getFilteredCerts() {
+      const q = searchQuery.trim().toLowerCase();
+      return certs.filter((c) => {
+        if (activeCategory !== "all" && c.category !== activeCategory) return false;
+        if (activeIssuer && c.issuer !== activeIssuer) return false;
+        if (q) {
+          const hay = `${c.title} ${c.issuer} ${categoryLabelById[c.category] || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCertTabs() {
+      tabsEl.innerHTML = categories
+        .map((cat) => {
+          const count = getCategoryCount(cat.id);
+          const isActive = cat.id === activeCategory;
+          return `
+            <button
+              type="button"
+              class="cert-tab-btn${isActive ? " is-active" : ""}"
+              role="tab"
+              aria-selected="${isActive}"
+              data-cert-cat="${escapeHtml(cat.id)}"
+            >
+              ${escapeHtml(cat.label)} (${count})
+            </button>
+          `;
+        })
+        .join("");
+
+      tabsEl.querySelectorAll(".cert-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-cert-cat");
+          expanded = false;
+          updateCertView();
+        });
+      });
+    }
+
+    function renderIssuerChips() {
+      issuersEl.innerHTML = topIssuers
+        .map(([issuer, count]) => {
+          const isActive = issuer === activeIssuer;
+          return `
+            <button
+              type="button"
+              class="issuer-chip${isActive ? " is-active" : ""}"
+              aria-pressed="${isActive}"
+              data-issuer="${escapeHtml(issuer)}"
+            >
+              ${escapeHtml(issuer)} · ${count}
+            </button>
+          `;
+        })
+        .join("");
+
+      issuersEl.querySelectorAll(".issuer-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const chosen = chip.getAttribute("data-issuer");
+          activeIssuer = activeIssuer === chosen ? "" : chosen;
+          expanded = false;
+          updateCertView();
+        });
+      });
+    }
+
+    function updateCertView() {
+      renderCertTabs();
+      renderIssuerChips();
+
+      const filtered = getFilteredCerts();
+      const visible = expanded ? filtered : filtered.slice(0, DEFAULT_LIMIT);
+      const hasActiveFilter = activeCategory !== "all" || activeIssuer !== "" || searchQuery.trim() !== "";
+
+      searchClear.classList.toggle("is-hidden", searchQuery.trim() === "");
+      resetBtn.classList.toggle("is-hidden", !hasActiveFilter);
+
+      if (filtered.length === 0) {
+        resultCountEl.textContent = `0 of ${certs.length} credentials match`;
+        gridEl.innerHTML = `
+          <div class="certs-empty">
+            No certifications matched your current filter. Try clearing the search or issuer filter.
+          </div>
+        `;
+        moreWrap.classList.add("is-hidden");
+        return;
+      }
+
+      resultCountEl.textContent = `Showing ${visible.length} of ${filtered.length} credentials${
+        filtered.length !== certs.length ? ` (filtered from ${certs.length})` : ""
+      }`;
+
+      gridEl.innerHTML = visible
+        .map(
+          (cert, idx) => `
+            <article class="cert-card">
+              <div class="cert-card-top">
+                <span class="cert-issuer-badge">${escapeHtml(cert.issuer)}</span>
+                <span class="cert-num">${padTwo(idx + 1)}</span>
+              </div>
+              <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
+              <span class="cert-cat-tag">${escapeHtml(categoryLabelById[cert.category] || cert.category)}</span>
+            </article>
+          `
+        )
+        .join("");
+
+      if (filtered.length > DEFAULT_LIMIT) {
+        moreWrap.classList.remove("is-hidden");
+        moreBtn.textContent = expanded ? "Show Less (12)" : `Show All (${filtered.length})`;
+      } else {
+        moreWrap.classList.add("is-hidden");
+      }
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      searchQuery = event.target.value;
+      expanded = false;
+      updateCertView();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      expanded = false;
+      updateCertView();
+      searchInput.focus();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      activeCategory = "all";
+      activeIssuer = "";
+      searchQuery = "";
+      searchInput.value = "";
+      expanded = false;
+      updateCertView();
+    });
+
+    moreBtn.addEventListener("click", () => {
+      expanded = !expanded;
+      updateCertView();
+    });
+
+    updateCertView();
   }
 
   function renderContact() {
@@ -324,8 +542,9 @@
     const copyBtn = document.getElementById("copyEmailBtn");
     const copyLabel = document.getElementById("copyEmailLabel");
     const email = data.profile.email;
+    const defaultLabel = `${email} — Click to copy`;
     copyBtn.setAttribute("data-email", email);
-    copyLabel.textContent = `Copy ${email}`;
+    copyLabel.textContent = defaultLabel;
 
     let resetTimer = null;
     copyBtn.addEventListener("click", async () => {
@@ -338,7 +557,7 @@
         if (resetTimer) clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
           copyBtn.classList.remove("is-copied");
-          copyLabel.textContent = `Copy ${email}`;
+          copyLabel.textContent = defaultLabel;
         }, 2000);
       } catch (_) {
         window.location.href = `mailto:${email}`;
@@ -371,7 +590,13 @@
       }
     });
 
-    const sectionIds = ["EssenceSection", "ProjectsSection", "ExperienceSection", "ContactSection"];
+    const sectionIds = [
+      "EssenceSection",
+      "ProjectsSection",
+      "ExperienceSection",
+      "CertificationsSection",
+      "ContactSection"
+    ];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
     function setActiveNav(id) {
@@ -392,12 +617,60 @@
         },
         {
           rootMargin: "-25% 0px -45% 0px",
-          threshold: [0.1, 0.35, 0.6]
+          threshold: [0.08, 0.25, 0.5]
         }
       );
 
       sections.forEach((section) => observer.observe(section));
     }
+  }
+
+  function setupCustomCursor() {
+    const cursor = document.getElementById("customCursor");
+    if (!cursor) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let curX = -100;
+    let curY = -100;
+    let rafId = null;
+
+    function tick() {
+      curX += (mouseX - curX) * 0.22;
+      curY += (mouseY - curY) * 0.22;
+      cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(mouseX - curX) > 0.2 || Math.abs(mouseY - curY) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    document.addEventListener("mousemove", (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      cursor.classList.add("is-visible");
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    document.addEventListener("mouseleave", () => {
+      cursor.classList.remove("is-visible");
+    });
+
+    const interactiveSelector = "a, button, input, .project-card, .exp-row, .cert-card";
+    document.addEventListener("mouseover", (event) => {
+      if (event.target.closest(interactiveSelector)) {
+        cursor.classList.add("is-expanded");
+      }
+    });
+
+    document.addEventListener("mouseout", (event) => {
+      if (event.target.closest(interactiveSelector)) {
+        cursor.classList.remove("is-expanded");
+      }
+    });
   }
 
   renderProfile();
@@ -406,6 +679,8 @@
   renderProjectTabs();
   renderProjectsGrid();
   renderExperienceAndSkills();
+  renderCertifications();
   renderContact();
   setupNavigation();
+  setupCustomCursor();
 })();

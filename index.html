@@ -6,22 +6,35 @@
   <title>Nabil Aulia Dika — Software Engineer &amp; Founder</title>
   <meta
     name="description"
-    content="Nabil Aulia Dika — Software Engineer at Alignerr, Founder of Regesit &amp; SiBERSIH, CMO at MyAgents. Cybersecurity and applied AI."
+    content="Nabil Aulia Dika — Software Engineer at Alignerr, Founder of Regesit &amp; SiBERSIH, CMO at MyAgents. Cybersecurity, Applied AI, 93 verified certifications, and 59+ repositories."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <nav class="floating-nav-desktop shadow-balance-third" aria-label="Primary navigation">
-    <a class="nav-link is-active" href="#EssenceSection" data-section="EssenceSection">Essence</a>
-    <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">Project</a>
-    <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">Experience</a>
-    <a class="nav-link" href="#ContactSection" data-section="ContactSection">Contact</a>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <nav class="floating-nav-desktop" aria-label="Primary navigation">
+    <a class="nav-link is-active" href="#EssenceSection" data-section="EssenceSection">
+      <span class="nav-num">01</span> Essence
+    </a>
+    <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">
+      <span class="nav-num">02</span> Projects
+    </a>
+    <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">
+      <span class="nav-num">03</span> Experience
+    </a>
+    <a class="nav-link" href="#CertificationsSection" data-section="CertificationsSection">
+      <span class="nav-num">04</span> Certs
+    </a>
+    <a class="nav-link" href="#ContactSection" data-section="ContactSection">
+      <span class="nav-num">05</span> Contact
+    </a>
   </nav>
 
   <div class="floating-nav-mobile" id="mobileNav">
@@ -41,11 +54,12 @@
     </button>
     <div class="mobile-nav-drawer" id="mobileNavDrawer" role="navigation" aria-label="Mobile navigation">
       <a class="nav-link is-active" href="#EssenceSection" data-section="EssenceSection">Essence</a>
-      <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">Project</a>
-      <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">Experience</a>
+      <a class="nav-link" href="#ProjectsSection" data-section="ProjectsSection">Projects</a>
+      <a class="nav-link" href="#ExperienceSection" data-section="ExperienceSection">Exp</a>
+      <a class="nav-link" href="#CertificationsSection" data-section="CertificationsSection">Certs</a>
       <a class="nav-link" href="#ContactSection" data-section="ContactSection">Contact</a>
       <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
           <line x1="6" y1="6" x2="18" y2="18"></line>
           <line x1="18" y1="6" x2="6" y2="18"></line>
         </svg>
@@ -53,7 +67,8 @@
     </div>
   </div>
 
-  <main>
+  <main id="top">
+    <!-- 01 — ESSENCE / HERO -->
     <section id="EssenceSection" class="essence-section">
       <div class="hero-banner">
         <div class="container hero-banner-inner">
@@ -63,17 +78,20 @@
 
       <div class="hero-body">
         <div class="status-ribbon" id="statusRibbon" aria-label="Availability status">
-          <span>OPEN TO WORK</span>
+          <span class="status-ribbon-dot" aria-hidden="true"></span>
+          <span class="status-ribbon-text">OPEN TO WORK</span>
         </div>
 
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker">WHO AM I?</p>
+            <p class="section-eyebrow section-eyebrow--dark">01 — ESSENCE</p>
+            <h2 class="hero-kicker">WHO AM I<span class="accent-mark">?</span></h2>
             <p id="heroBio" class="hero-bio"></p>
+
             <div class="hero-actions">
               <a
                 id="heroLinkedinBtn"
-                class="btn-pill btn-pill-primary shadow-balance-secondary"
+                class="btn-pill btn-pill-primary"
                 href="https://www.linkedin.com/in/nabilauliadika/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -91,6 +109,8 @@
                 </svg>
               </a>
             </div>
+
+            <dl class="editorial-facts" id="editorialFacts" aria-label="Key profile facts"></dl>
           </div>
 
           <div class="hero-visual">
@@ -108,7 +128,7 @@
               </div>
               <div class="identity-roles" id="identityRoles" aria-label="Active organizations"></div>
               <div class="identity-card-footer">
-                <span id="identityFocus">Cybersecurity · Applied AI · USK</span>
+                <span id="identityFocus">93 CERTS · 59+ REPOS · USK</span>
               </div>
             </div>
           </div>
@@ -118,7 +138,7 @@
       <div class="hero-marquee-shell">
         <button
           type="button"
-          class="marquee-toggle shadow-balance-secondary"
+          class="marquee-toggle"
           id="marqueeToggle"
           aria-pressed="false"
           aria-label="Pause hero marquee"
@@ -138,24 +158,88 @@
       </div>
     </section>
 
+    <!-- MANIFESTO INTERLUDE (LIGHT PAPER) -->
+    <section class="manifesto-band" aria-label="Engineering philosophy">
+      <div class="container manifesto-inner">
+        <div class="manifesto-copy">
+          <p class="section-eyebrow section-eyebrow--light">MANIFESTO — ENGINEERING ETHOS</p>
+          <blockquote class="manifesto-quote">
+            SECURITY IS NOT AN <span class="manifesto-italic">Afterthought.</span>
+            APPLIED AI IS NOT A <span class="manifesto-italic">Gimmick.</span>
+            EVERY SYSTEM I SHIP IS <span class="manifesto-accent">BUILT TO LAST.</span>
+          </blockquote>
+        </div>
+        <div class="manifesto-emblem" aria-hidden="true">
+          <svg class="manifesto-ring" viewBox="0 0 120 120">
+            <defs>
+              <path id="manifestoCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.35" />
+            <circle cx="60" cy="60" r="5" fill="#FF3B00" />
+            <text>
+              <textPath href="#manifestoCirclePath">CYBERSECURITY · APPLIED AI · ZERO TO PRODUCTION · </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — SELECTED WORK / PROJECTS -->
     <section id="ProjectsSection" class="projects-section">
-      <div class="section-marquee section-marquee-yellow" aria-hidden="true">
+      <div class="section-marquee section-marquee-accent" aria-hidden="true">
         <div class="section-marquee-track" data-marquee-word="PROJECT"></div>
       </div>
 
       <div class="container section-inner">
+        <div class="section-header section-header--dark">
+          <div>
+            <p class="section-eyebrow section-eyebrow--dark">02 — SELECTED WORK</p>
+            <h2 class="section-heading section-heading--dark">
+              Shipped <span class="serif-accent">Products</span> &amp; Open Source
+            </h2>
+          </div>
+          <p class="section-lead section-lead--dark">
+            Commercial ventures, browser-native tools, and security utilities built from zero to production.
+          </p>
+        </div>
+
         <div class="category-tabs" id="projectTabs" role="tablist" aria-label="Project categories"></div>
         <div class="projects-grid" id="projectsGrid" role="tabpanel" aria-live="polite"></div>
+
+        <div class="projects-footer">
+          <a
+            class="github-all-link"
+            href="https://github.com/dezzorigin?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>View all 59+ repositories on GitHub</span>
+            <span class="github-all-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
+    <!-- 03 — EXPERIENCE & STACK (EDITORIAL LIGHT PAPER) -->
     <section id="ExperienceSection" class="experience-section">
       <div class="section-marquee section-marquee-dark" aria-hidden="true">
         <div class="section-marquee-track" data-marquee-word="EXPERIENCE"></div>
       </div>
 
       <div class="container section-inner">
-        <div class="category-tabs category-tabs-two" id="experienceTabs" role="tablist" aria-label="Experience and skills">
+        <div class="section-header section-header--light">
+          <div>
+            <p class="section-eyebrow section-eyebrow--light">03 — EXPERIENCE &amp; STACK</p>
+            <h2 class="section-heading section-heading--light">
+              Roles, <span class="serif-accent">Ventures</span> &amp; Craft
+            </h2>
+          </div>
+          <p class="section-lead section-lead--light">
+            Engineering leadership, founded startups, campus impact, and the technical stack behind them.
+          </p>
+        </div>
+
+        <div class="category-tabs category-tabs-two category-tabs--light" id="experienceTabs" role="tablist" aria-label="Experience and skills">
           <button
             type="button"
             class="category-tab is-active"
@@ -180,28 +264,100 @@
           </button>
         </div>
 
-        <div id="experienceWorkPanel" class="experience-grid" role="tabpanel" aria-labelledby="expTabWork"></div>
+        <div id="experienceWorkPanel" class="experience-list" role="tabpanel" aria-labelledby="expTabWork"></div>
         <div id="experienceSkillsPanel" class="skills-grid is-hidden" role="tabpanel" aria-labelledby="expTabSkills"></div>
       </div>
     </section>
 
+    <!-- 04 — CERTIFICATIONS (93 VERIFIED CREDENTIALS) -->
+    <section id="CertificationsSection" class="certs-section">
+      <div class="section-marquee section-marquee-light" aria-hidden="true">
+        <div class="section-marquee-track" data-marquee-word="CERTIFICATIONS"></div>
+      </div>
+
+      <div class="container section-inner">
+        <div class="section-header section-header--dark">
+          <div>
+            <p class="section-eyebrow section-eyebrow--dark" id="certsEyebrow">04 — VERIFIED CREDENTIALS (93)</p>
+            <h2 class="section-heading section-heading--dark">
+              Continuous <span class="serif-accent">Proof</span> of Depth
+            </h2>
+          </div>
+          <p class="section-lead section-lead--dark">
+            Filter all 93 archived credentials across Applied AI, Cybersecurity, Cloud Engineering, and Leadership.
+          </p>
+        </div>
+
+        <div class="certs-controls">
+          <div class="certs-search-wrap">
+            <svg class="certs-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="certsSearchInput"
+              class="certs-search-input"
+              placeholder="Search 93 certifications (e.g. Anthropic, Cisco, MCP, AWS, MITRE)..."
+              aria-label="Search certifications by title or issuer"
+            />
+            <button type="button" id="certsSearchClear" class="certs-search-clear is-hidden" aria-label="Clear search">
+              Clear
+            </button>
+          </div>
+
+          <div class="certs-tabs" id="certsTabs" role="tablist" aria-label="Certification categories"></div>
+          <div class="certs-issuers" id="certsIssuers" aria-label="Filter by top issuers"></div>
+        </div>
+
+        <div class="certs-status-bar">
+          <p id="certsResultCount" class="certs-result-count">Showing 12 of 93 credentials</p>
+          <button type="button" id="certsResetFilters" class="certs-reset-btn is-hidden">Reset filters</button>
+        </div>
+
+        <div class="certs-grid" id="certsGrid" role="tabpanel" aria-live="polite"></div>
+
+        <div class="certs-more-wrap" id="certsMoreWrap">
+          <button type="button" class="btn-pill btn-pill-ghost certs-more-btn" id="certsMoreBtn">
+            Show All (93)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — CONTACT -->
     <section id="ContactSection" class="contact-section">
-      <div class="section-marquee section-marquee-teal" aria-hidden="true">
+      <div class="section-marquee section-marquee-accent" aria-hidden="true">
         <div class="section-marquee-track" data-marquee-word="CONTACT"></div>
       </div>
 
       <div class="container contact-body">
-        <h2 class="contact-heading">Hit Me Up</h2>
-        <p class="contact-sub">For software engineering roles, startup collaborations, or just to say hi.</p>
+        <p class="section-eyebrow section-eyebrow--dark contact-eyebrow">05 — CONTACT</p>
+        <a
+          class="contact-monumental"
+          href="mailto:nblauliadka@gmail.com"
+          aria-label="Let's connect via email"
+        >
+          LET'S CONNECT
+        </a>
+        <h2 class="contact-heading">HIT ME UP</h2>
+        <p class="contact-sub">
+          For software engineering roles, cybersecurity &amp; applied AI collaborations, or startup builds.
+        </p>
         <div class="contact-circles" id="contactCircles"></div>
         <button type="button" class="copy-email-pill" id="copyEmailBtn" data-email="nblauliadka@gmail.com">
-          <span id="copyEmailLabel">Copy nblauliadka@gmail.com</span>
+          <span class="copy-dot" aria-hidden="true"></span>
+          <span id="copyEmailLabel">nblauliadka@gmail.com — Click to copy</span>
         </button>
       </div>
 
       <footer class="site-footer">
         <div class="container site-footer-inner">
-          <p>© 2026 Nabil Aulia Dika. All rights reserved.</p>
+          <p class="footer-copy">© 2026 Nabil Aulia Dika — Banda Aceh, Indonesia</p>
+          <a class="back-to-top" href="#top">
+            <span>Back to top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </section>
