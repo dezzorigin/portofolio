@@ -9,16 +9,10 @@
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>',
     mail:
       '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>',
-    mailSmall:
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>',
     githubLarge:
       '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26C2 16.8 4.87 20.65 8.84 22.01C9.34 22.1 9.52 21.79 9.52 21.52C9.52 21.28 9.51 20.47 9.51 19.62C7 20.09 6.35 18.99 6.15 18.42C6.04 18.13 5.55 17.24 5.12 17C4.77 16.81 4.27 16.34 5.11 16.33C5.9 16.32 6.47 17.07 6.66 17.38C7.57 18.94 9.02 18.5 9.6 18.23C9.69 17.56 9.95 17.11 10.24 16.85C8.02 16.59 5.7 15.72 5.7 11.81C5.7 10.7 6.09 9.78 6.73 9.07C6.63 8.81 6.28 7.76 6.83 6.34C6.83 6.34 7.67 6.07 9.58 7.39C10.38 7.16 11.23 7.05 12.08 7.05C12.93 7.05 13.78 7.16 14.58 7.39C16.49 6.06 17.33 6.34 17.33 6.34C17.88 7.76 17.53 8.81 17.43 9.07C18.07 9.78 18.46 10.69 18.46 11.81C18.46 15.73 16.13 16.59 13.91 16.85C14.28 17.17 14.6 17.79 14.6 18.75C14.6 20.13 14.59 21.24 14.59 21.52C14.59 21.79 14.77 22.11 15.28 22.01C19.24 20.65 22.1 16.8 22.1 12.26C22.1 6.58 17.52 2 12 2Z"/></svg>',
     linkedinLarge:
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.95V17.34H8.34M7.15 9.19A1.39 1.39 0 0 0 8.54 7.8A1.39 1.39 0 0 0 7.15 6.41A1.39 1.39 0 0 0 5.76 7.8A1.39 1.39 0 0 0 7.15 9.19M18.05 17.34V13.4C18.05 11.29 16.92 10.31 15.42 10.31C14.21 10.31 13.67 10.97 13.37 11.44V10.17H10.99C11.02 10.84 10.99 17.34 10.99 17.34H13.37V13.33C13.37 13.11 13.39 12.9 13.45 12.75C13.62 12.32 14.01 11.88 14.66 11.88C15.51 11.88 15.85 12.53 15.85 13.48V17.34H18.05Z"/></svg>',
-    pause:
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect></svg>',
-    play:
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.95V17.34H8.34M7.15 9.19A1.39 1.39 0 0 0 8.54 7.8A1.39 1.39 0 0 0 7.15 6.41A1.39 1.39 0 0 0 5.76 7.8A1.39 1.39 0 0 0 7.15 9.19M18.05 17.34V13.4C18.05 11.29 16.92 10.31 15.42 10.31C14.21 10.31 13.67 10.97 13.37 11.44V10.17H10.99C11.02 10.84 10.99 17.34 10.99 17.34H13.37V13.33C13.37 13.11 13.39 12.9 13.45 12.75C13.62 12.32 14.01 11.88 14.66 11.88C15.51 11.88 15.85 12.53 15.85 13.48V17.34H18.05Z"/></svg>'
   };
 
   function escapeHtml(value) {
@@ -32,122 +26,6 @@
 
   function padTwo(num) {
     return String(num).padStart(2, "0");
-  }
-
-  function renderProfile() {
-    const p = data.profile;
-    document.getElementById("heroGreeting").textContent = p.greeting;
-    const ribbonText = document.querySelector("#statusRibbon .status-ribbon-text");
-    if (ribbonText) ribbonText.textContent = p.statusRibbon;
-    document.getElementById("heroBio").textContent = p.bio;
-    const cvBtn = document.getElementById("heroCvBtn");
-    if (cvBtn && p.cvUrl) cvBtn.href = p.cvUrl;
-    document.getElementById("identityLocation").textContent = p.location;
-    document.getElementById("identityName").textContent = p.name.toUpperCase();
-    document.getElementById("identityRole").textContent = p.roleTagline;
-    document.getElementById("identityFocus").textContent = p.identityFocus;
-
-    const rolesEl = document.getElementById("identityRoles");
-    rolesEl.innerHTML = p.identityRoles
-      .map((role) => `<span class="identity-role-pill">${escapeHtml(role)}</span>`)
-      .join("");
-
-    const factsEl = document.getElementById("editorialFacts");
-    if (factsEl && Array.isArray(p.editorialFacts)) {
-      factsEl.innerHTML = p.editorialFacts
-        .map(
-          (fact) => `
-            <div class="editorial-fact">
-              <dt>${escapeHtml(fact.label)}</dt>
-              <dd>${escapeHtml(fact.value)}</dd>
-            </div>
-          `
-        )
-        .join("");
-    }
-  }
-
-  function buildHeroMarqueeGroup(isClone) {
-    const p = data.profile;
-    const previewProjects = data.projects
-      .filter((item) => item.images && item.images.length > 0 && !item.images[0].isLogo)
-      .slice(0, 2);
-    const circleId = isClone ? "ctaCirclePathClone" : "ctaCirclePathMain";
-
-    const thumbsHtml = previewProjects
-      .map(
-        (proj) =>
-          `<img class="mq-thumb" src="${escapeHtml(proj.images[0].src)}" alt="${escapeHtml(proj.images[0].alt)}" loading="lazy" />`
-      )
-      .join("");
-
-    const expAvatarsHtml = data.marqueeExperiences
-      .map((exp) => {
-        if (exp.logo) {
-          return `<span class="mq-exp-avatar" title="${escapeHtml(exp.name)}"><img src="${escapeHtml(exp.logo)}" alt="${escapeHtml(exp.name)}" loading="lazy" /></span>`;
-        }
-        return `<span class="mq-exp-avatar" title="${escapeHtml(exp.name)}">${escapeHtml(exp.monogram)}</span>`;
-      })
-      .join("");
-
-    return `
-      <div class="marquee-group"${isClone ? ' aria-hidden="true"' : ""}>
-        <div class="mq-stack-cards">
-          <div class="mq-pill-card">
-            <span class="mq-pill-title">${escapeHtml(p.org.name)}</span>
-            <span class="mq-pill-sub">${escapeHtml(p.org.role)}</span>
-          </div>
-          <div class="mq-pill-card mq-pill-card--offset">
-            <span class="mq-pill-title">${escapeHtml(p.university.name)}</span>
-            <span class="mq-pill-sub">${escapeHtml(p.university.major)} · ${escapeHtml(p.university.city)}</span>
-          </div>
-        </div>
-
-        <a class="mq-projects-card" href="#ProjectsSection"${isClone ? ' tabindex="-1"' : ""}>
-          <div class="mq-thumbs">${thumbsHtml}</div>
-          <div class="mq-projects-meta">
-            <span class="mq-projects-title">Projects (${data.projects.length})</span>
-            <span class="mq-projects-link">Explore Work</span>
-          </div>
-          <span class="mq-arrow-circle">${ICONS.arrowUpRight}</span>
-        </a>
-
-        <a class="mq-exp-block" href="#ExperienceSection"${isClone ? ' tabindex="-1"' : ""}>
-          <span class="mq-exp-label">Work &amp; Ventures</span>
-          <div class="mq-exp-avatars">${expAvatarsHtml}</div>
-        </a>
-
-        <a class="mq-cta-badge" href="#ContactSection" aria-label="Contact Nabil"${isClone ? ' tabindex="-1"' : ""}>
-          <svg class="mq-cta-ring" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <path id="${circleId}" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-            </defs>
-            <text>
-              <textPath href="#${circleId}">LET'S BUILD SOMETHING AMAZING! · </textPath>
-            </text>
-          </svg>
-          <span class="mq-cta-center">${ICONS.mailSmall}</span>
-        </a>
-      </div>
-    `;
-  }
-
-  function renderHeroMarquee() {
-    const track = document.getElementById("heroMarqueeTrack");
-    track.innerHTML = buildHeroMarqueeGroup(false) + buildHeroMarqueeGroup(true);
-
-    const marquee = document.getElementById("heroMarquee");
-    const toggleBtn = document.getElementById("marqueeToggle");
-    const toggleIcon = document.getElementById("marqueeToggleIcon");
-    const toggleText = document.getElementById("marqueeToggleText");
-
-    toggleBtn.addEventListener("click", () => {
-      const paused = marquee.classList.toggle("is-paused");
-      toggleBtn.setAttribute("aria-pressed", String(paused));
-      toggleBtn.setAttribute("aria-label", paused ? "Play hero marquee" : "Pause hero marquee");
-      toggleIcon.innerHTML = paused ? ICONS.play : ICONS.pause;
-      toggleText.textContent = paused ? "Play" : "Pause";
-    });
   }
 
   function renderDividerMarquees() {
@@ -567,29 +445,51 @@
   }
 
   function setupNavigation() {
+    const desktopNav = document.getElementById("floatingNavDesktop");
     const mobileNav = document.getElementById("mobileNav");
     const openBtn = document.getElementById("mobileNavToggle");
     const closeBtn = document.getElementById("mobileNavClose");
+    const heroSection = document.getElementById("EssenceSection");
     const allNavLinks = document.querySelectorAll(".nav-link");
 
     function setMobileOpen(open) {
+      if (!mobileNav || !openBtn) return;
       mobileNav.classList.toggle("is-open", open);
       openBtn.setAttribute("aria-expanded", String(open));
     }
 
-    openBtn.addEventListener("click", () => setMobileOpen(true));
-    closeBtn.addEventListener("click", () => setMobileOpen(false));
+    if (openBtn) openBtn.addEventListener("click", () => setMobileOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setMobileOpen(false));
 
-    mobileNav.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", () => setMobileOpen(false));
-    });
+    if (mobileNav) {
+      mobileNav.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => setMobileOpen(false));
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileNav.classList.contains("is-open")) {
+      if (event.key === "Escape" && mobileNav && mobileNav.classList.contains("is-open")) {
         setMobileOpen(false);
-        openBtn.focus();
+        if (openBtn) openBtn.focus();
       }
     });
+
+    function updateFloatingNavVisibility() {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      const pastHero = rect.bottom <= 96;
+      if (desktopNav) desktopNav.classList.toggle("is-revealed", pastHero);
+      if (mobileNav) {
+        mobileNav.classList.toggle("is-revealed", pastHero);
+        if (!pastHero && mobileNav.classList.contains("is-open")) {
+          setMobileOpen(false);
+        }
+      }
+    }
+
+    updateFloatingNavVisibility();
+    window.addEventListener("scroll", updateFloatingNavVisibility, { passive: true });
+    window.addEventListener("resize", updateFloatingNavVisibility);
 
     const sectionIds = [
       "EssenceSection",
@@ -628,6 +528,7 @@
 
   function setupCustomCursor() {
     const cursor = document.getElementById("customCursor");
+    const heroSection = document.getElementById("EssenceSection");
     if (!cursor) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -652,7 +553,11 @@
     document.addEventListener("mousemove", (event) => {
       mouseX = event.clientX;
       mouseY = event.clientY;
-      cursor.classList.add("is-visible");
+      const inHeroDesktop =
+        heroSection &&
+        window.innerWidth >= 1024 &&
+        heroSection.contains(event.target);
+      cursor.classList.toggle("is-visible", !inHeroDesktop);
       if (!rafId) rafId = requestAnimationFrame(tick);
     });
 
@@ -674,8 +579,6 @@
     });
   }
 
-  renderProfile();
-  renderHeroMarquee();
   renderDividerMarquees();
   renderProjectTabs();
   renderProjectsGrid();
