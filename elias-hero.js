@@ -155,7 +155,7 @@
 
     function animateIntro(now) {
       if (finished || holeStarted) return;
-      const elapsed = now - startTime;
+      const elapsed = Math.max(0, now - startTime);
 
       // Phase 1: Left-to-right outline trace
       const traceT = Math.min(1, elapsed / TRACE_MS);

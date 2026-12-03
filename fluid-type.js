@@ -380,6 +380,15 @@
 
   let canvasW = 1;
   let canvasH = 1;
+  let isVisible = true;
+  let rafId = null;
+  let initialized = false;
+
+  function requestStaticRedraw() {
+    if (initialized && prefersReducedMotion && !rafId && isVisible) {
+      rafId = requestAnimationFrame(frame);
+    }
+  }
 
   function resize() {
     const rect = section.getBoundingClientRect();
@@ -391,12 +400,16 @@
       canvas.height = canvasH;
     }
     renderTextTexture(canvasW, canvasH);
+    requestStaticRedraw();
   }
 
   resize();
   window.addEventListener("resize", resize);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => renderTextTexture(canvasW, canvasH));
+    document.fonts.ready.then(() => {
+      renderTextTexture(canvasW, canvasH);
+      requestStaticRedraw();
+    });
   }
 
   // Uniform caches
@@ -481,9 +494,6 @@
   section.addEventListener("pointerleave", () => {
     pointer.active = false;
   });
-
-  let isVisible = true;
-  let rafId = null;
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -599,6 +609,7 @@
     }
   }
 
+  initialized = true;
   section.classList.add("is-webgl-ready");
   rafId = requestAnimationFrame(frame);
 })();

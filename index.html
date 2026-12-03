@@ -496,6 +496,98 @@
           <span class="copy-dot" aria-hidden="true"></span>
           <span id="copyEmailLabel">nblauliadka@gmail.com — Click to copy</span>
         </button>
+
+        <!-- LIVE REALTIME GUESTBOOK (GlyphMoundVoiceInput) -->
+        <div id="GuestbookSection" class="guestbook-section" aria-label="Live realtime guestbook">
+          <div class="gb-intro">
+            <p class="section-eyebrow section-eyebrow--dark gb-eyebrow">LIVE GUESTBOOK</p>
+            <h3 class="gb-title">Leave a Note in <span class="serif-accent">Real Time</span></h3>
+          </div>
+
+          <div class="gb-card">
+            <div class="gb-card-top">
+              <input
+                type="text"
+                id="gbNameInput"
+                class="gb-name-input"
+                maxlength="40"
+                placeholder="Your name"
+                autocomplete="name"
+                aria-label="Your name"
+              />
+              <div class="gb-card-controls">
+                <div class="gb-variant-toggle" role="group" aria-label="Mound visual style">
+                  <button type="button" class="gb-variant-btn is-active" data-variant="glyph" aria-pressed="true">Glyph</button>
+                  <button type="button" class="gb-variant-btn" data-variant="dots" aria-pressed="false">Dots</button>
+                </div>
+                <span id="gbStatusPill" class="gb-status-pill">
+                  <span class="gb-status-dot" aria-hidden="true"></span>
+                  <span id="gbStatusText">LIVE</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="gb-message-wrap">
+              <textarea
+                id="gbMessageInput"
+                class="gb-message-input"
+                rows="3"
+                maxlength="400"
+                placeholder="Tap the mic or write a note for Nabil..."
+                aria-label="Your message"
+              ></textarea>
+              <p id="gbFeedback" class="gb-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="gb-mound-stage">
+              <canvas id="gbMoundCanvas" class="gb-mound-canvas" aria-hidden="true"></canvas>
+              <span id="gbCharCount" class="gb-char-count" aria-hidden="true">0/400</span>
+              <div class="gb-actions">
+                <button
+                  type="button"
+                  id="gbMicBtn"
+                  class="gb-mic-btn"
+                  aria-label="Dictate with voice"
+                  aria-pressed="false"
+                  title="Dictate with voice"
+                >
+                  <svg class="gb-icon-mic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                  </svg>
+                  <svg class="gb-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="gbSendBtn"
+                  class="gb-send-btn"
+                  aria-label="Send comment"
+                  title="Send note (Ctrl/Cmd + Enter)"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gb-feed-wrap">
+            <div class="gb-feed-header">
+              <div class="gb-feed-live">
+                <span class="gb-live-dot" aria-hidden="true"></span>
+                <span class="gb-live-label">LIVE REALTIME</span>
+                <span id="gbCount" class="gb-count">0 notes</span>
+              </div>
+              <span id="gbSyncStatus" class="gb-sync-status">Synced</span>
+            </div>
+            <div id="gbHistoryList" class="gb-history-list" aria-live="polite"></div>
+          </div>
+        </div>
       </div>
 
       <footer class="site-footer">
@@ -514,5 +606,6 @@
   <script src="app.js"></script>
   <script src="elias-hero.js"></script>
   <script src="fluid-type.js"></script>
+  <script src="guestbook.js"></script>
 </body>
 </html>
