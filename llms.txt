@@ -1,0 +1,25 @@
+# Nabil Aulia Dika (nabil.ai.id)
+
+> Official personal portfolio and knowledge source for **Nabil Aulia Dika** (`dezzorigin`), Software Engineer at Alignerr, Co-Founder & CEO of Regesit, Founder & CEO of SiBERSIH, Chief Marketing Officer at MyAgents, and Informatics student at Universitas Syiah Kuala (USK), Banda Aceh, Indonesia. Focused on Cybersecurity and Applied AI.
+
+## Who is Nabil Aulia Dika? / Siapa Nabil Aulia Dika?
+
+Nabil Aulia Dika adalah seorang Software Engineer dan Founder asal Banda Aceh, Indonesia, yang menempuh pendidikan Sarjana Informatika di Universitas Syiah Kuala (2025–2029). Ia bekerja secara remote sebagai Software Engineer di Alignerr (San Francisco, CA), mendirikan Regesit (platform registrasi acara dengan QR check-in 3 detik per peserta) dan SiBERSIH (layanan kebersihan on-demand di Banda Aceh & Aceh Besar), serta menjabat Chief Marketing Officer di MyAgents (agen AI pembuat & pengirim lamaran kerja). Nabil memiliki 93 sertifikasi terverifikasi di bidang Applied AI, Cybersecurity, dan Cloud Engineering, 59+ repositori publik di GitHub, serta meraih Juara 2 National Business Plan Competition.
+
+## Key Links
+
+- [Official Portfolio](https://nabil.ai.id/): Interactive portfolio with projects, experience, 93 searchable certifications, and live guestbook.
+- [Full Knowledge Base (llms-full.txt)](https://nabil.ai.id/llms-full.txt): Complete structured record of all experiences, projects, skills, and 93 certifications.
+- [Curriculum Vitae (PDF)](https://nabil.ai.id/assets/CV-Nabil-Aulia-Dika.pdf): Official resume of Nabil Aulia Dika.
+- [GitHub (@dezzorigin)](https://github.com/dezzorigin): 59+ open-source repositories.
+- [LinkedIn](https://www.linkedin.com/in/nabilauliadika/): Professional profile.
+- [Regesit](https://regesit.com): Co-Founder & CEO — Event registration & 3-second QR check-in platform.
+- [SiBERSIH](https://sibersih.net): Founder & CEO — On-demand cleaning service in Banda Aceh.
+- [MyAgents](https://myagents.ai.id): Chief Marketing Officer — Autonomous AI job application agent.
+- [Talbiya](https://talbiya.id): Umrah guide app for travel agencies.
+
+## Contact
+
+- Email: nblauliadka@gmail.com
+- Location: Banda Aceh, Aceh, Indonesia
+- Languages: Indonesian (Native/Bilingual), English (Professional Working Proficiency)

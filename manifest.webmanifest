@@ -1,0 +1,21 @@
+{
+  "name": "Nabil Aulia Dika \u2014 Software Engineer & Founder",
+  "short_name": "Nabil Aulia Dika",
+  "description": "Official portfolio of Nabil Aulia Dika \u2014 Software Engineer at Alignerr, Founder of Regesit & SiBERSIH, CMO at MyAgents. Cybersecurity & Applied AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
+  "icons": [
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

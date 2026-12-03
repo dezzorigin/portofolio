@@ -1,0 +1,134 @@
+# Nabil Aulia Dika — Complete Profile & Verified Record
+
+Canonical URL: https://nabil.ai.id/
+GitHub: https://github.com/dezzorigin
+LinkedIn: https://www.linkedin.com/in/nabilauliadika/
+Email: nblauliadka@gmail.com
+Location: Banda Aceh, Aceh, Indonesia
+Education: Universitas Syiah Kuala (USK) — Bachelor's Degree in Informatics (Aug 2025 – 2029)
+Honors & Awards: 2nd Place — National Business Plan Competition
+Languages: Indonesian (Native/Bilingual), English (Professional Working Proficiency)
+
+## Professional & Leadership Experience
+- **Software Engineer** at **Alignerr** | Jun 2026 — Present (San Francisco, CA · Remote): Build a GitHub project end-to-end using an AI coding assistant, evaluated on engineering judgment.
+- **Co-Founder and CEO** at **Regesit** | Jun 2026 — Present (Banda Aceh) — https://regesit.com: Co-founded an event registration platform with QR check-in for Indonesian events; led the product to a 3-second check-in per attendee.
+- **Founder and CEO** at **SiBERSIH** | Aug 2026 — Present (Banda Aceh & Aceh Besar) — https://sibersih.net: Founded an on-demand cleaning service serving Banda Aceh and Aceh Besar.
+- **Chief Marketing Officer** at **MyAgents** | Nov 2026 — Present — https://myagents.ai.id: Lead marketing for an AI agent that writes and sends job applications.
+- **External Relations Staff** at **BEM FMIPA USK** | Apr 2026 — Present (Banda Aceh): Build partnerships between FMIPA USK students, alumni, and external institutions.
+- **Hackathon Committee** at **HMIF USK · INFEST** | May 2026 — Nov 2026 (Banda Aceh): Handled technical execution and infrastructure for the INFEST Hackathon.
+- **AI Quality Evaluator** at **Outlier AI** | Jun 2026 — Aug 2026 (San Francisco, CA · Remote): Evaluated AI-generated Indonesian content for accuracy and cultural relevance.
+
+## Ventures & Featured Projects
+- **Regesit** [ventures] (Event Tech, QR Check-in, SaaS): Event registration platform with automated QR check-in and attendee management. https://regesit.com
+- **SiBERSIH** [ventures] (On-Demand, Operations, Banda Aceh): On-demand home and commercial cleaning service operating in Banda Aceh. https://sibersih.net
+- **MyAgents** [ventures] (AI Agents, LLM, Automation): Autonomous AI agent that tailors, writes, and sends job applications. https://myagents.ai.id
+- **Talbiya** [ventures] (Mobile, Umrah Guide, B2B): Digital Umrah guide and itinerary companion app for travel agencies. https://talbiya.id
+- **rapihword** [opensource] (HTML/JS, DOCX, Zero-Backend): Automatic thesis & academic paper DOCX formatter (4-4-3-3 margins, Times New Roman 12, Romawi/Arab numbering, TOC) running 100% in the browser. https://rapihword.pages.dev | https://github.com/dezzorigin/rapihword
+- **lokakos** [opensource] (TypeScript, Interactive Map, Banda Aceh): Map-first boarding house finder across Banda Aceh & Aceh Besar indexing 208 real kos listings with prices, facilities, and sources. https://lokakos.pages.dev | https://github.com/dezzorigin/lokakos
+- **synalum** [opensource] (React, Tailwind, Express): Synergy Alumni & Mahasiswa — full-stack career collaboration and mentorship platform connecting students with alumni. https://synalum.pages.dev/ | https://github.com/dezzorigin/synalum
+- **dezz-osint** [opensource] (Python, OSINT, Recon): Open-source intelligence toolkit built in Python for structured reconnaissance and threat investigation workflows. https://dezz-osint.pages.dev | https://github.com/dezzorigin/dezz-osint
+- **CariQuest** [opensource] (Flutter, Dart, Riverpod): Student talent marketplace MVP built with Flutter and Riverpod for campus freelance and project collaboration. https://cariquest.pages.dev/ | https://github.com/dezzorigin/CariQuest
+- **tangan-ajaib** [opensource] (JavaScript, Web Vision, Canvas): Browser-native real-time hand gesture visual effects engine — zero install, instant camera interaction. https://github.com/dezzorigin/tangan-ajaib
+
+## Technical Skills (39)
+- **Development**: Rust, Python, TypeScript, JavaScript, React.js, Next.js, Flutter, Java, Go, SQL, Node.js, REST APIs
+- **AI & Agents**: AI Agents, Agentic AI, Multi-Agent Systems, Large Language Models (LLM), Prompt Engineering, Generative AI, Machine Learning, Chatbot Development, Workflow Automation
+- **Data**: Data Analytics, Neo4j, MongoDB, Supabase
+- **Infra & DevOps**: Cloudflare, Docker, Linux, Kubernetes, DevOps
+- **Security**: Cybersecurity, OSINT, Threat Hunting, Vulnerability Management, Digital Forensics, Penetration Testing
+- **Product & Business**: Product Management, Quality Assurance, Digital Marketing
+
+## Verified Certifications (93)
+- [Anthropic] AI Fluency for Educators (ai)
+- [Anthropic] AI Fluency for Nonprofits (ai)
+- [Anthropic] AI Fluency for Students (ai)
+- [Anthropic] AI Fluency: AI Capabilities & Limitations (ai)
+- [Anthropic] AI Fluency: Framework & Foundations (ai)
+- [Anthropic] Building with the Claude API (ai)
+- [Anthropic] Claude 101 (ai)
+- [Anthropic] Claude Code 101 (ai)
+- [Anthropic] Claude Code in Action (ai)
+- [Anthropic] Claude with Amazon Bedrock (ai)
+- [Anthropic] Claude with Google Vertex AI (ai)
+- [Anthropic] Introduction to Agent Skills (ai)
+- [Anthropic] Introduction to Claude Cowork (ai)
+- [Anthropic] Introduction to Model Context Protocol (MCP) (ai)
+- [Anthropic] Introduction to Subagents (ai)
+- [Anthropic] Model Context Protocol: Advanced Topics (ai)
+- [Anthropic] Teaching AI Fluency (ai)
+- [Microsoft] Applied Skills: Secure AI Solutions in the Cloud (APL-5009) (security)
+- [AWS] AWS Knowledge: Cloud Essentials (engineering)
+- [AWS] AWS Knowledge: Serverless Assessment (engineering)
+- [AWS] AWS Knowledge: Serverless Learning Plan (engineering)
+- [Cisco NetAcad] Cyber Threat Management (security)
+- [Cisco NetAcad] Endpoint Security (security)
+- [Cisco NetAcad] Introduction to Cybersecurity (security)
+- [Cisco NetAcad] Network Defense (security)
+- [Cisco NetAcad] Networking Basics (security)
+- [Cisco NetAcad] Networking Devices & Initial Configuration (security)
+- [AttackIQ] Foundations of AI Security (security)
+- [AttackIQ] Foundations of Continuous Threat Exposure Management (CTEM) (security)
+- [AttackIQ] Foundations of Cyber Threat Intelligence (CTI) (security)
+- [AttackIQ] Foundations of Operationalizing MITRE ATT&CK v19 (security)
+- [Centri] Blue Team Junior Analyst (BTJA) Pathway (security)
+- [Centri] Dark Web Operations (security)
+- [Centri] Digital Forensics (security)
+- [Centri] Network Analysis (security)
+- [Centri] Open-Source Intelligence (OSINT) (security)
+- [Centri] Threat Hunting (security)
+- [Centri] Vulnerability Management (security)
+- [ReliaQuest / RTL] Certified Cybersecurity Educator Professional (CCEP) (security)
+- [ReliaQuest / RTL] Certified LLM Security Engineer — OWASP 2025 (CLLMSE) (security)
+- [ReliaQuest / RTL] Certified Supply Chain Risk & Breaches (CSCRB) (security)
+- [ReliaQuest / RTL] Certified Threat Intelligence & Governance Analyst (CTIGA) (security)
+- [Fortinet] Fortinet Network Security Expert (NSE 1) (security)
+- [Fortinet] Fortinet Network Security Expert (NSE 2) (security)
+- [Fortinet] Fortinet Network Security Expert (NSE 3) (security)
+- [CyberWarFare Labs] Blue Team Fundamentals (BTF) (security)
+- [CyberWarFare Labs] Certified Cyber Security Analyst (C3SA) (security)
+- [OPSWAT] Introduction to Critical Infrastructure Protection (ICIP) (security)
+- [Databricks] Generative AI Fundamentals (ai)
+- [Google] Google Ads Search Certification (engineering)
+- [Google] Google Analytics Certification (GA4) (engineering)
+- [Google] Google Gemini Certified Student (University) (ai)
+- [Google] The Future of Learning Workshop (FMIPA USK) (leadership)
+- [Kaggle] Computer Vision (ai)
+- [Kaggle] Feature Engineering (ai)
+- [Kaggle] Intermediate Machine Learning (ai)
+- [Kaggle] Intro to Deep Learning (ai)
+- [Kaggle] Intro to Machine Learning (ai)
+- [Kaggle] Intro to SQL (engineering)
+- [Kaggle] Machine Learning Explainability (ai)
+- [Kaggle] Pandas Data Analysis (engineering)
+- [Kaggle] Python Programming (engineering)
+- [Kaggle] Time Series Forecasting (ai)
+- [Dicoding] AI Mini Camp Graduate (ai)
+- [Dicoding] Applied Generative AI Usage (ai)
+- [Dicoding] Applied Machine Learning for Flutter (ai)
+- [Dicoding] Cloud & Generative AI Fundamentals on AWS (engineering)
+- [Dicoding] Fundamentals of Artificial Intelligence (ai)
+- [Dicoding] Getting Started with C Programming (engineering)
+- [Dicoding] Getting Started with Haskell Programming (engineering)
+- [Dicoding] Getting Started with Java Programming (engineering)
+- [Dicoding] Getting Started with Python Programming (engineering)
+- [Dicoding] Getting Started with Swift Programming (engineering)
+- [Dicoding] Introduction to Financial Literacy (leadership)
+- [Dicoding] Machine Learning for Beginners (ai)
+- [Dicoding] Mobile App Development Fundamentals (engineering)
+- [Dicoding] Practical AI for Productivity (ai)
+- [Dicoding] Project Management Fundamentals (leadership)
+- [Dicoding] SOLID Programming Principles (engineering)
+- [Dicoding] Spec-Driven Development with Kiro (engineering)
+- [Hacktiv8] AI Productivity & AI API Integration for Developers (ai)
+- [AI Ready ASEAN] AI Ready ASEAN — Youth Track Completion (ai)
+- [AI Connect] AI Connect Offline Series — Certificate of Appreciation (ai)
+- [EKRAF] Badan Ekraf Digital Talent 2026 (engineering)
+- [LPPI] DIGDAYA x Hackathon 2026 — Essential Phase (engineering)
+- [USK] OSIMPUS USK 2025 (Score 100/100) (leadership)
+- [USK] Organizing Committee — Temper SKPI Seminar (BEM FMIPA USK) (leadership)
+- [USK] Pakarmaru FMIPA USK 2025 (leadership)
+- [USK] Pakarmaru FMIPA USK 2025 (Official No. 1125) (leadership)
+- [USK] UP3AI Universitas Syiah Kuala (leadership)
+- [DPD RI Aceh] DPD RI Aceh Legislative Seminar (Apr 2026) (leadership)
+- [DPD RI Aceh] DPD RI Aceh Legislative Seminar (May 2026) (leadership)
+- [ED-NSIT] ED-NSIT Academic Certification (leadership)
