@@ -104,12 +104,15 @@ def check_jsonld_and_faq(index_html: str) -> tuple[bool, str]:
         return False, f"Missing @graph types: {missing_types}"
 
     faq_node = next((n for n in graph if n.get("@type") == "FAQPage"), None)
-    questions = [
-        item.get("name", "")
+    qa_pairs = [
+        (
+            item.get("name", ""),
+            (item.get("acceptedAnswer") or {}).get("text", ""),
+        )
         for item in (faq_node or {}).get("mainEntity", [])
         if isinstance(item, dict)
     ]
-    if not questions:
+    if not qa_pairs:
         return False, "FAQPage has no questions"
 
     faq_sec_match = re.search(
@@ -119,18 +122,24 @@ def check_jsonld_and_faq(index_html: str) -> tuple[bool, str]:
     if not faq_sec_match:
         return False, "#FaqSection not found in index.html"
 
-    faq_text = html.unescape(faq_sec_match.group(1))
-    missing_q = [q for q in questions if q not in faq_text]
+    faq_text = re.sub(r"\s+", " ", html.unescape(faq_sec_match.group(1)))
+    missing_q = [q for q, _ in qa_pairs if re.sub(r"\s+", " ", q).strip() not in faq_text]
     if missing_q:
         return False, f"FAQ questions missing verbatim in #FaqSection: {missing_q}"
 
-    return True, f"@graph valid ({len(required)} required types), all {len(questions)} FAQ questions verbatim in #FaqSection"
+    missing_a = [q for q, a in qa_pairs if not a or re.sub(r"\s+", " ", a).strip() not in faq_text]
+    if missing_a:
+        return False, f"FAQ answers missing verbatim in #FaqSection for: {missing_a}"
+
+    return True, f"@graph valid ({len(required)} required types), all {len(qa_pairs)} FAQ questions & answers verbatim in #FaqSection"
 
 
 def check_local_assets(index_html: str) -> tuple[bool, str]:
     refs: list[str] = []
     # img src
     refs.extend(re.findall(r'<img[^>]*\bsrc="([^"]+)"', index_html))
+    # script src
+    refs.extend(re.findall(r'<script[^>]*\bsrc="([^"]+)"', index_html))
     # source srcset (may have descriptors like "path 1x")
     for srcset in re.findall(r'<source[^>]*\bsrcset="([^"]+)"', index_html):
         for part in srcset.split(","):
@@ -139,11 +148,15 @@ def check_local_assets(index_html: str) -> tuple[bool, str]:
                 refs.append(token)
     # link href
     refs.extend(re.findall(r'<link[^>]*\bhref="([^"]+)"', index_html))
+    # local anchor href (e.g. CV PDF or local files)
+    refs.extend(re.findall(r'<a[^>]*\bhref="([^"]+)"', index_html))
 
     local_refs = [
-        r for r in refs
-        if not r.startswith(("http://", "https://", "mailto:", "tel:", "data:", "#"))
+        r.split("?", 1)[0].split("#", 1)[0]
+        for r in refs
+        if not r.startswith(("http://", "https://", "mailto:", "tel:", "data:", "#", "/"))
     ]
+    local_refs = [r for r in local_refs if r]
     missing = sorted({r for r in local_refs if not (ROOT / r).is_file()})
     if missing:
         return False, f"Missing local assets: {missing}"

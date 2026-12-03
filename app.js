@@ -270,8 +270,33 @@
     if (modalClose) modalClose.addEventListener("click", closeCertModal);
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeCertModal);
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modalEl && !modalEl.hidden) {
+      if (!modalEl || modalEl.hidden) return;
+      if (event.key === "Escape") {
         closeCertModal();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusables = Array.from(
+          modalEl.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (focusables.length === 1 || !modalEl.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 

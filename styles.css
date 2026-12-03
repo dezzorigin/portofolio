@@ -3631,6 +3631,10 @@ body.is-modal-open {
   .faq-answer {
     padding: 0 8px 20px 44px;
   }
+
+  .faq-section .section-lead {
+    padding-right: 56px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
