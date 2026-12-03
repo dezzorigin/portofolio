@@ -14,7 +14,7 @@
     linger: 1.0,
     swirl: 1.0,
     aberration: 50.0,
-    fontFamily: '"Host Grotesk", "Inter", system-ui, sans-serif'
+    fontFamily: "'Inter', system-ui, sans-serif"
   };
 
   function hexToRgb01(hex) {
@@ -339,7 +339,7 @@
 
     // Fit widest line tightly
     for (let i = 0; i < 4; i++) {
-      textCtx.font = `800 ${fontSize}px ${CONFIG.fontFamily}`;
+      textCtx.font = `900 ${fontSize}px ${CONFIG.fontFamily}`;
       const maxMeasured = Math.max(
         ...lines.map((line) => textCtx.measureText(line).width)
       );
@@ -348,7 +348,7 @@
       }
     }
 
-    textCtx.font = `800 ${fontSize}px ${CONFIG.fontFamily}`;
+    textCtx.font = `900 ${fontSize}px ${CONFIG.fontFamily}`;
     if ("letterSpacing" in textCtx) {
       textCtx.letterSpacing = `${(-fontSize * 0.045).toFixed(2)}px`;
     }

@@ -213,6 +213,7 @@
     const DEFAULT_LIMIT = 12;
     let activeCategory = "all";
     let activeIssuer = "";
+    let proofOnly = false;
     let searchQuery = "";
     let expanded = false;
 
@@ -227,9 +228,58 @@
     const moreWrap = document.getElementById("certsMoreWrap");
     const moreBtn = document.getElementById("certsMoreBtn");
 
+    const modalEl = document.getElementById("certModal");
+    const modalBackdrop = document.getElementById("certModalBackdrop");
+    const modalClose = document.getElementById("certModalClose");
+    const modalIssuer = document.getElementById("certModalIssuer");
+    const modalCategory = document.getElementById("certModalCategory");
+    const modalTitle = document.getElementById("certModalTitle");
+    const modalImg = document.getElementById("certModalImg");
+    let lastModalTrigger = null;
+
+    function openCertModal(trigger) {
+      if (!modalEl || !modalImg) return;
+      const preview = trigger.getAttribute("data-cert-preview");
+      const title = trigger.getAttribute("data-cert-title") || "";
+      const issuer = trigger.getAttribute("data-cert-issuer") || "";
+      const category = trigger.getAttribute("data-cert-category") || "";
+      if (!preview) return;
+
+      lastModalTrigger = trigger;
+      modalIssuer.textContent = issuer;
+      modalCategory.textContent = category;
+      modalTitle.textContent = title;
+      modalImg.src = preview;
+      modalImg.alt = `${title} — ${issuer} certificate`;
+      modalEl.hidden = false;
+      document.body.classList.add("is-modal-open");
+      if (modalClose) modalClose.focus();
+    }
+
+    function closeCertModal() {
+      if (!modalEl || modalEl.hidden) return;
+      modalEl.hidden = true;
+      document.body.classList.remove("is-modal-open");
+      if (modalImg) modalImg.removeAttribute("src");
+      if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeCertModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", closeCertModal);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modalEl && !modalEl.hidden) {
+        closeCertModal();
+      }
+    });
+
     if (eyebrow) {
       eyebrow.textContent = `04 — VERIFIED CREDENTIALS (${certs.length})`;
     }
+
+    const proofCount = certs.filter((c) => Boolean(c.preview)).length;
 
     // Count top issuers once
     const issuerCounts = new Map();
@@ -247,7 +297,8 @@
 
     function getFilteredCerts() {
       const q = searchQuery.trim().toLowerCase();
-      return certs.filter((c) => {
+      const matched = certs.filter((c) => {
+        if (proofOnly && !c.preview) return false;
         if (activeCategory !== "all" && c.category !== activeCategory) return false;
         if (activeIssuer && c.issuer !== activeIssuer) return false;
         if (q) {
@@ -256,6 +307,13 @@
         }
         return true;
       });
+      const withPreview = [];
+      const withoutPreview = [];
+      matched.forEach((c) => {
+        if (c.preview) withPreview.push(c);
+        else withoutPreview.push(c);
+      });
+      return withPreview.concat(withoutPreview);
     }
 
     function renderCertTabs() {
@@ -287,23 +345,47 @@
     }
 
     function renderIssuerChips() {
-      issuersEl.innerHTML = topIssuers
-        .map(([issuer, count]) => {
-          const isActive = issuer === activeIssuer;
-          return `
+      const proofChipHtml = proofCount > 0
+        ? `
             <button
               type="button"
-              class="issuer-chip${isActive ? " is-active" : ""}"
-              aria-pressed="${isActive}"
-              data-issuer="${escapeHtml(issuer)}"
+              class="issuer-chip issuer-chip--proof${proofOnly ? " is-active" : ""}"
+              aria-pressed="${proofOnly}"
+              data-proof-only="true"
             >
-              ${escapeHtml(issuer)} · ${count}
+              Verified Proof (${proofCount})
             </button>
-          `;
-        })
-        .join("");
+          `
+        : "";
 
-      issuersEl.querySelectorAll(".issuer-chip").forEach((chip) => {
+      issuersEl.innerHTML =
+        proofChipHtml +
+        topIssuers
+          .map(([issuer, count]) => {
+            const isActive = issuer === activeIssuer;
+            return `
+              <button
+                type="button"
+                class="issuer-chip${isActive ? " is-active" : ""}"
+                aria-pressed="${isActive}"
+                data-issuer="${escapeHtml(issuer)}"
+              >
+                ${escapeHtml(issuer)} · ${count}
+              </button>
+            `;
+          })
+          .join("");
+
+      const proofChip = issuersEl.querySelector("[data-proof-only]");
+      if (proofChip) {
+        proofChip.addEventListener("click", () => {
+          proofOnly = !proofOnly;
+          expanded = false;
+          updateCertView();
+        });
+      }
+
+      issuersEl.querySelectorAll("[data-issuer]").forEach((chip) => {
         chip.addEventListener("click", () => {
           const chosen = chip.getAttribute("data-issuer");
           activeIssuer = activeIssuer === chosen ? "" : chosen;
@@ -319,7 +401,8 @@
 
       const filtered = getFilteredCerts();
       const visible = expanded ? filtered : filtered.slice(0, DEFAULT_LIMIT);
-      const hasActiveFilter = activeCategory !== "all" || activeIssuer !== "" || searchQuery.trim() !== "";
+      const hasActiveFilter =
+        proofOnly || activeCategory !== "all" || activeIssuer !== "" || searchQuery.trim() !== "";
 
       searchClear.classList.toggle("is-hidden", searchQuery.trim() === "");
       resetBtn.classList.toggle("is-hidden", !hasActiveFilter);
@@ -340,18 +423,33 @@
       }`;
 
       gridEl.innerHTML = visible
-        .map(
-          (cert, idx) => `
-            <article class="cert-card">
+        .map((cert, idx) => {
+          const catLabel = categoryLabelById[cert.category] || cert.category;
+          const proofBtnHtml = cert.preview
+            ? `<button
+                type="button"
+                class="cert-proof-btn"
+                data-cert-preview="${escapeHtml(cert.preview)}"
+                data-cert-title="${escapeHtml(cert.title)}"
+                data-cert-issuer="${escapeHtml(cert.issuer)}"
+                data-cert-category="${escapeHtml(catLabel)}"
+              >View Proof ↗</button>`
+            : "";
+
+          return `
+            <article class="cert-card${cert.preview ? " cert-card--verified" : ""}">
               <div class="cert-card-top">
                 <span class="cert-issuer-badge">${escapeHtml(cert.issuer)}</span>
                 <span class="cert-num">${padTwo(idx + 1)}</span>
               </div>
               <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
-              <span class="cert-cat-tag">${escapeHtml(categoryLabelById[cert.category] || cert.category)}</span>
+              <div class="cert-card-foot">
+                <span class="cert-cat-tag">${escapeHtml(catLabel)}</span>
+                ${proofBtnHtml}
+              </div>
             </article>
-          `
-        )
+          `;
+        })
         .join("");
 
       if (filtered.length > DEFAULT_LIMIT) {
@@ -361,6 +459,11 @@
         moreWrap.classList.add("is-hidden");
       }
     }
+
+    gridEl.addEventListener("click", (event) => {
+      const btn = event.target.closest(".cert-proof-btn");
+      if (btn) openCertModal(btn);
+    });
 
     searchInput.addEventListener("input", (event) => {
       searchQuery = event.target.value;
@@ -379,6 +482,7 @@
     resetBtn.addEventListener("click", () => {
       activeCategory = "all";
       activeIssuer = "";
+      proofOnly = false;
       searchQuery = "";
       searchInput.value = "";
       expanded = false;

@@ -485,7 +485,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Building with the Claude API",
       "issuer": "Anthropic",
-      "category": "ai"
+      "category": "ai",
+      "preview": "assets/certs/anthropic-claude-api.webp"
     },
     {
       "title": "Claude 101",
@@ -500,7 +501,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Claude Code in Action",
       "issuer": "Anthropic",
-      "category": "ai"
+      "category": "ai",
+      "preview": "assets/certs/anthropic-claude-code-action.webp"
     },
     {
       "title": "Claude with Amazon Bedrock",
@@ -515,7 +517,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Introduction to Agent Skills",
       "issuer": "Anthropic",
-      "category": "ai"
+      "category": "ai",
+      "preview": "assets/certs/anthropic-agent-skills.webp"
     },
     {
       "title": "Introduction to Claude Cowork",
@@ -525,7 +528,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Introduction to Model Context Protocol (MCP)",
       "issuer": "Anthropic",
-      "category": "ai"
+      "category": "ai",
+      "preview": "assets/certs/anthropic-mcp-intro.webp"
     },
     {
       "title": "Introduction to Subagents",
@@ -545,12 +549,14 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Applied Skills: Secure AI Solutions in the Cloud (APL-5009)",
       "issuer": "Microsoft",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/microsoft-secure-ai.webp"
     },
     {
       "title": "AWS Knowledge: Cloud Essentials",
       "issuer": "AWS",
-      "category": "engineering"
+      "category": "engineering",
+      "preview": "assets/certs/aws-cloud-essentials.webp"
     },
     {
       "title": "AWS Knowledge: Serverless Assessment",
@@ -565,7 +571,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Cyber Threat Management",
       "issuer": "Cisco NetAcad",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/cisco-cyber-threat.webp"
     },
     {
       "title": "Endpoint Security",
@@ -595,7 +602,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Foundations of AI Security",
       "issuer": "AttackIQ",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/attackiq-ai-security.webp"
     },
     {
       "title": "Foundations of Continuous Threat Exposure Management (CTEM)",
@@ -610,7 +618,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Foundations of Operationalizing MITRE ATT&CK v19",
       "issuer": "AttackIQ",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/attackiq-mitre-attck.webp"
     },
     {
       "title": "Blue Team Junior Analyst (BTJA) Pathway",
@@ -650,12 +659,14 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Certified Cybersecurity Educator Professional (CCEP)",
       "issuer": "ReliaQuest / RTL",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/rtl-ccep.webp"
     },
     {
       "title": "Certified LLM Security Engineer — OWASP 2025 (CLLMSE)",
       "issuer": "ReliaQuest / RTL",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/rtl-cllmse.webp"
     },
     {
       "title": "Certified Supply Chain Risk & Breaches (CSCRB)",
@@ -695,7 +706,8 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Introduction to Critical Infrastructure Protection (ICIP)",
       "issuer": "OPSWAT",
-      "category": "security"
+      "category": "security",
+      "preview": "assets/certs/opswat-icip.webp"
     },
     {
       "title": "Generative AI Fundamentals",
