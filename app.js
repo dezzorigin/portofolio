@@ -86,6 +86,15 @@
         const badgeHtml = proj.badge ? `<span class="project-badge">${escapeHtml(proj.badge)}</span>` : "";
 
         let mediaHtml = "";
+        const displayHost = proj.live
+          ? proj.live.replace(/^https?:\/\//, "").replace(/\/$/, "")
+          : proj.github
+          ? proj.github.replace(/^https?:\/\//, "")
+          : proj.id;
+        const logoBadgeHtml = proj.logo
+          ? `<img class="project-browser-logo" src="${escapeHtml(proj.logo)}" alt="" width="16" height="16" loading="lazy" decoding="async" />`
+          : "";
+
         if (img && img.isLogo) {
           mediaHtml = `
             <div class="project-media project-media--logo">
@@ -96,16 +105,30 @@
             </div>`;
         } else if (img) {
           mediaHtml = `
-            <div class="project-media project-media--screenshot">
-              <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
-              ${badgeHtml}
+            <div class="project-media project-media--browser">
+              <div class="project-browser-bar" aria-hidden="true">
+                <span class="project-browser-dots"><span></span><span></span><span></span></span>
+                <span class="project-browser-url">${escapeHtml(displayHost)}</span>
+                ${logoBadgeHtml}
+              </div>
+              <div class="project-browser-viewport">
+                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="960" height="600" loading="lazy" decoding="async" />
+                ${badgeHtml}
+              </div>
             </div>`;
         } else {
           const monogram = proj.monogram || proj.title.slice(0, 2).toUpperCase();
           mediaHtml = `
-            <div class="project-media project-media--monogram">
-              <span class="project-monogram-glyph" aria-hidden="true">${escapeHtml(monogram)}</span>
-              ${badgeHtml}
+            <div class="project-media project-media--browser project-media--monogram">
+              <div class="project-browser-bar" aria-hidden="true">
+                <span class="project-browser-dots"><span></span><span></span><span></span></span>
+                <span class="project-browser-url">${escapeHtml(displayHost)}</span>
+              </div>
+              <div class="project-browser-viewport project-monogram-viewport">
+                <span class="project-monogram-glyph" aria-hidden="true">${escapeHtml(monogram)}</span>
+                <span class="project-monogram-sub" aria-hidden="true">REAL-TIME HAND GESTURE FX</span>
+                ${badgeHtml}
+              </div>
             </div>`;
         }
 
@@ -173,6 +196,7 @@
       })
       .join("");
 
+    const skillIcons = window.SKILL_ICONS || {};
     const skillsPanel = document.getElementById("experienceSkillsPanel");
     skillsPanel.innerHTML = data.skillGroups
       .map(
@@ -183,7 +207,12 @@
               <span class="skill-count">${group.skills.length}</span>
             </div>
             <div class="tech-pills">
-              ${group.skills.map((skill) => `<span class="tech-pill">${escapeHtml(skill)}</span>`).join("")}
+              ${group.skills
+                .map((skill) => {
+                  const iconSvg = skillIcons[skill] || "";
+                  return `<span class="tech-pill skill-pill"><span class="skill-pill-icon" aria-hidden="true">${iconSvg}</span><span class="skill-pill-label">${escapeHtml(skill)}</span></span>`;
+                })
+                .join("")}
             </div>
           </article>
         `
@@ -450,6 +479,27 @@
       gridEl.innerHTML = visible
         .map((cert, idx) => {
           const catLabel = categoryLabelById[cert.category] || cert.category;
+          const thumbHtml = cert.preview
+            ? `<button
+                type="button"
+                class="cert-card-thumb"
+                data-cert-preview="${escapeHtml(cert.preview)}"
+                data-cert-title="${escapeHtml(cert.title)}"
+                data-cert-issuer="${escapeHtml(cert.issuer)}"
+                data-cert-category="${escapeHtml(catLabel)}"
+                aria-label="View certificate: ${escapeHtml(cert.title)}"
+              >
+                <img
+                  src="${escapeHtml(cert.preview)}"
+                  alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)} certificate"
+                  width="480"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="cert-thumb-pill" aria-hidden="true">VIEW PROOF ↗</span>
+              </button>`
+            : "";
           const proofBtnHtml = cert.preview
             ? `<button
                 type="button"
@@ -463,6 +513,7 @@
 
           return `
             <article class="cert-card${cert.preview ? " cert-card--verified" : ""}">
+              ${thumbHtml}
               <div class="cert-card-top">
                 <span class="cert-issuer-badge">${escapeHtml(cert.issuer)}</span>
                 <span class="cert-num">${padTwo(idx + 1)}</span>
@@ -486,7 +537,7 @@
     }
 
     gridEl.addEventListener("click", (event) => {
-      const btn = event.target.closest(".cert-proof-btn");
+      const btn = event.target.closest(".cert-card-thumb, .cert-proof-btn");
       if (btn) openCertModal(btn);
     });
 

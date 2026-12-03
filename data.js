@@ -69,12 +69,12 @@ window.PORTFOLIO_DATA = {
       "title": "Regesit",
       "status": "LIVE",
       "badge": "CO-FOUNDER & CEO",
+      "logo": "assets/logos/regesit.png",
       "description": "Event registration platform with automated QR check-in and attendee management.",
       "images": [
         {
-          "src": "assets/logos/regesit.png",
-          "alt": "Regesit logo",
-          "isLogo": true
+          "src": "assets/projects/regesit.webp",
+          "alt": "Regesit live platform preview"
         }
       ],
       "stack": [
@@ -90,12 +90,12 @@ window.PORTFOLIO_DATA = {
       "title": "SiBERSIH",
       "status": "LIVE",
       "badge": "FOUNDER & CEO",
+      "logo": "assets/logos/sibersih.png",
       "description": "On-demand home and commercial cleaning service operating in Banda Aceh.",
       "images": [
         {
-          "src": "assets/logos/sibersih.png",
-          "alt": "SiBERSIH logo",
-          "isLogo": true
+          "src": "assets/projects/sibersih.webp",
+          "alt": "SiBERSIH live platform preview"
         }
       ],
       "stack": [
@@ -111,12 +111,12 @@ window.PORTFOLIO_DATA = {
       "title": "MyAgents",
       "status": "LIVE",
       "badge": "CMO · AI AGENT",
+      "logo": "assets/logos/myagents.png",
       "description": "Autonomous AI agent that tailors, writes, and sends job applications.",
       "images": [
         {
-          "src": "assets/logos/myagents.png",
-          "alt": "MyAgents logo",
-          "isLogo": true
+          "src": "assets/projects/myagents.webp",
+          "alt": "MyAgents live web app preview"
         }
       ],
       "stack": [
@@ -132,12 +132,12 @@ window.PORTFOLIO_DATA = {
       "title": "Talbiya",
       "status": "LIVE",
       "badge": "TRAVEL TECH",
+      "logo": "assets/logos/talbiya.png",
       "description": "Digital Umrah guide and itinerary companion app for travel agencies.",
       "images": [
         {
-          "src": "assets/logos/talbiya.png",
-          "alt": "Talbiya logo",
-          "isLogo": true
+          "src": "assets/projects/talbiya.webp",
+          "alt": "Talbiya live platform preview"
         }
       ],
       "stack": [
@@ -156,8 +156,8 @@ window.PORTFOLIO_DATA = {
       "description": "Automatic thesis & academic paper DOCX formatter (4-4-3-3 margins, Times New Roman 12, Romawi/Arab numbering, TOC) running 100% in the browser.",
       "images": [
         {
-          "src": "https://raw.githubusercontent.com/dezzorigin/rapihword/main/docs/screenshots/landing-desktop.png",
-          "alt": "rapihword desktop landing page"
+          "src": "assets/projects/rapihword.webp",
+          "alt": "rapihword live web app preview"
         }
       ],
       "stack": [
@@ -177,7 +177,7 @@ window.PORTFOLIO_DATA = {
       "description": "Map-first boarding house finder across Banda Aceh & Aceh Besar indexing 208 real kos listings with prices, facilities, and sources.",
       "images": [
         {
-          "src": "https://raw.githubusercontent.com/dezzorigin/lokakos/main/docs/screenshots/02-peta-desktop.png",
+          "src": "assets/projects/lokakos.webp",
           "alt": "lokakos interactive map of Banda Aceh"
         }
       ],
@@ -197,7 +197,12 @@ window.PORTFOLIO_DATA = {
       "badge": "FULL-STACK MVP",
       "monogram": "SY",
       "description": "Synergy Alumni & Mahasiswa — full-stack career collaboration and mentorship platform connecting students with alumni.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/projects/synalum.webp",
+          "alt": "synalum live career mentorship platform preview"
+        }
+      ],
       "stack": [
         "React",
         "Tailwind",
@@ -214,7 +219,12 @@ window.PORTFOLIO_DATA = {
       "badge": "CYBERSECURITY",
       "monogram": "OS",
       "description": "Open-source intelligence toolkit built in Python for structured reconnaissance and threat investigation workflows.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/projects/dezz-osint.webp",
+          "alt": "dezz-osint live web preview"
+        }
+      ],
       "stack": [
         "Python",
         "OSINT",
@@ -231,7 +241,12 @@ window.PORTFOLIO_DATA = {
       "badge": "FLUTTER MVP",
       "monogram": "CQ",
       "description": "Student talent marketplace MVP built with Flutter and Riverpod for campus freelance and project collaboration.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/projects/cariquest.webp",
+          "alt": "CariQuest live student marketplace preview"
+        }
+      ],
       "stack": [
         "Flutter",
         "Dart",
@@ -245,7 +260,7 @@ window.PORTFOLIO_DATA = {
       "category": "opensource",
       "title": "tangan-ajaib",
       "status": "OPEN SOURCE",
-      "badge": "COMPUTER VISION",
+      "badge": "COMPUTER VISION · BROWSER NATIVE",
       "monogram": "TA",
       "description": "Browser-native real-time hand gesture visual effects engine — zero install, instant camera interaction.",
       "images": [],

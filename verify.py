@@ -46,7 +46,66 @@ def check_data_js() -> tuple[bool, str]:
     if non_webp or missing:
         return False, f"Invalid preview files (non_webp={non_webp}, missing={missing})"
 
-    return True, f"Valid JSON, {len(certs)} certs, {len(with_preview)} verified .webp previews exist"
+    projects = data.get("projects", [])
+    proj_img_refs: list[str] = []
+    missing_proj_imgs: list[str] = []
+    for proj in projects:
+        for img in proj.get("images", []):
+            src = img.get("src", "")
+            if src and not src.startswith(("http://", "https://", "data:")):
+                proj_img_refs.append(src)
+                if not (ROOT / src).is_file():
+                    missing_proj_imgs.append(src)
+    if missing_proj_imgs:
+        return False, f"Missing project image assets: {missing_proj_imgs}"
+    if len(proj_img_refs) < 9:
+        return False, f"Expected >= 9 local project preview assets, found {len(proj_img_refs)}"
+
+    return True, f"Valid JSON, {len(certs)} certs ({len(with_preview)} .webp), {len(proj_img_refs)} local project previews exist"
+
+
+def check_skill_icons() -> tuple[bool, str]:
+    data_raw = (ROOT / "data.js").read_text(encoding="utf-8").strip()
+    match = re.match(r"^window\.PORTFOLIO_DATA\s*=\s*(\{[\s\S]*\})\s*;?$", data_raw)
+    if not match:
+        return False, "Could not parse data.js"
+    data = json.loads(match.group(1))
+    all_skills = [
+        skill
+        for group in data.get("skillGroups", [])
+        for skill in group.get("skills", [])
+    ]
+    if len(all_skills) != 39:
+        return False, f"Expected 39 skills in data.js, found {len(all_skills)}"
+
+    icons_path = ROOT / "skill-icons.js"
+    if not icons_path.is_file():
+        return False, "skill-icons.js does not exist"
+
+    node_bin = find_node_binary()
+    if not node_bin:
+        return False, "node binary not found to validate skill-icons.js"
+
+    script = (
+        "const fs = require('fs');"
+        "const vm = require('vm');"
+        "const ctx = { window: {} };"
+        f"vm.runInNewContext(fs.readFileSync({json.dumps(str(icons_path))}, 'utf8'), ctx);"
+        "const icons = ctx.window.SKILL_ICONS || {};"
+        "console.log(JSON.stringify(Object.keys(icons).filter(k => typeof icons[k] === 'string' && icons[k].includes('<svg'))));"
+    )
+    res = subprocess.run([node_bin, "-e", script], capture_output=True, text=True)
+    if res.returncode != 0:
+        return False, f"Failed to evaluate skill-icons.js: {res.stderr.strip()}"
+    try:
+        icon_keys = set(json.loads(res.stdout.strip()))
+    except json.JSONDecodeError as exc:
+        return False, f"Invalid key list from skill-icons.js: {exc}"
+
+    missing = [s for s in all_skills if s not in icon_keys]
+    if missing:
+        return False, f"Missing SVG icons for skills: {missing}"
+    return True, f"All {len(all_skills)} skills in data.js have SVG icons in skill-icons.js"
 
 
 def check_webp_savings() -> tuple[bool, str]:
@@ -204,6 +263,7 @@ def check_node_syntax() -> tuple[bool, str]:
 
     js_files = [
         "data.js",
+        "skill-icons.js",
         "app.js",
         "elias-hero.js",
         "fluid-type.js",
@@ -248,7 +308,7 @@ def check_css_braces() -> tuple[bool, str]:
 def main() -> int:
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     checks = [
-        ("1. data.js schema & 12 cert WebPs", check_data_js()),
+        ("1. data.js schema, 12 cert WebPs & 9 project previews", check_data_js()),
         ("2. Portrait WebP savings >= 60%", check_webp_savings()),
         ("3. Google Fonts <= 4 families", check_google_fonts(index_html)),
         ("4. JSON-LD @graph & #FaqSection verbatim", check_jsonld_and_faq(index_html)),
@@ -256,6 +316,7 @@ def main() -> int:
         ("6. JS getElementById IDs in index.html", check_dom_ids(index_html)),
         ("7. node --check on all JS files", check_node_syntax()),
         ("8. styles.css balanced braces", check_css_braces()),
+        ("9. All 39 skills have SVG icons", check_skill_icons()),
     ]
 
     all_ok = True
